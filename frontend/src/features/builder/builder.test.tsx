@@ -158,10 +158,27 @@ describe("person editor", () => {
     await userEvent.clear(screen.getByLabelText("Заняття"));
     await userEvent.type(screen.getByLabelText("Заняття"), "Директорка школи");
     expect(screen.getByText("Є незбережені зміни")).toBeInTheDocument();
+
+    // Religion suggests common values but accepts a custom one.
+    const religion = screen.getByLabelText("Віросповідання");
+    const options = document
+      .getElementById(religion.getAttribute("list")!)!
+      .querySelectorAll("option");
+    expect([...options].map((o) => o.value)).toContain("Греко-католицизм");
+    await userEvent.clear(religion);
+    await userEvent.type(religion, "Мормонство");
+    // Nationality suggests every country, in the UI language.
+    const nationality = screen.getByLabelText("Національність");
+    const countries = document.getElementById(nationality.getAttribute("list")!)!.children;
+    expect(countries.length).toBeGreaterThan(200);
+    await userEvent.clear(nationality);
+    await userEvent.type(nationality, "Україна");
     await userEvent.click(screen.getByRole("button", { name: "Зберегти" }));
     await waitFor(() => expect(patch.occupation).toBe("Директорка школи"));
     expect(patch).toMatchObject({
       biography: "Чернетка з минулого разу",
+      religion: "Мормонство",
+      nationality: "Україна",
       birth: { date: { precision: "exact", year: 1923, month: 2, day: 14 }, place_id: "pl1" },
       death: { date: { precision: "year", year: 2010 }, place_id: null },
     });
