@@ -65,7 +65,6 @@ See [docs/architecture.md](docs/architecture.md).
   appear and can request access
 - **Family archive export** — a ZIP with an offline static website, JSON + GEDCOM, Markdown and
   the original media with a manifest
-- **Printable PDF family book**
 - Optional email sign-up and "Sign in with Google"
 - AI-assisted import from social media exports, reviewed by an editor before anything is saved
 - Later: letters to descendants (sealed until a date), duplicate detection and merge, PWA

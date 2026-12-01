@@ -65,8 +65,8 @@ their children. Labels on the left name each generation and its decade.
   opened.
 - **Style** changes the drawing: **Simple**, **Oak** (a leafy crown) or **Spring** (leaves and
   blossoms). It is remembered in your browser.
-- **Download** in the top-right corner of the tree: **PNG** (an image), **PDF** (one page) or
-  **GEDCOM** (the data, for other genealogy programs).
+- **Download** in the top-right corner of the tree: **PNG** (an image), **PDF** (one page),
+  **GEDCOM** (the data, for other genealogy programs) or **Book** (the family book, below).
 
 ### A person's details
 
@@ -288,6 +288,15 @@ Every tree has members, each with a role:
 - **GEDCOM** in the tree's Download box exports the whole tree for other programs — optionally
   without the details of living people. Photos are not included.
 - **PNG** and **PDF** download a picture of the whole tree in the current style and theme.
+- **Book** makes a family book as a PDF: a cover, contents, then a spread for every person —
+  the main photo on the left page, the facts, family and life story on the right. Each spread is
+  styled after the years the person lived (19th-century cabinet cards, Art Nouveau, Art Deco, a
+  mid-century photo album, a modern page). Choose the edition: **for reading on screen** (a
+  lighter file that opens as spreads) or **for printing** (original photos at 300 dpi, a wider
+  inner margin for binding). By default only people with a photo or a life story get pages;
+  you can include everyone, leave out living people, and order by birth or by surname. Living
+  relatives' pages follow the tree's privacy setting. A person without a photo gets their
+  initials in a cameo; a long life story uses smaller type, and continues overleaf if needed.
 
 ## For administrators
 

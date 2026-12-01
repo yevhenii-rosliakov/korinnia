@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-10-29 (privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
+_Last updated: 2026-12-01 (PDF family book D119; earlier: privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
 
 Korinnia (Коріння) is a self-hosted family archive and interactive family tree. It is delivered in
 11 phases; after each phase the work stops for review before the next one starts.
@@ -130,6 +130,22 @@ Korinnia (Коріння) is a self-hosted family archive and interactive family
 - Follow-ups (not planned): an hourglass chart (ancestors and descendants together);
   descendants as a drawn chart, not only a list; vector PDF (today an image, as in D88).
 
+## Family book (done 2026-12-01, D119)
+
+- `GET /trees/{id}/export/book` (`exporters/book`, fpdf2): cover, contents, a spread per person
+  (main photo on the left page, facts + family + life story on the right), page style chosen by
+  the middle of the person's life (imperial ≤1879, Art Nouveau ≤1917, Art Deco ≤1945, album
+  ≤1990, modern; "timeless" when undated). Editions: `view` (web version, ≈150 dpi, opens as
+  spreads) and `print` (original at 300 dpi, wider inner margin). "Book" in the tree's Download
+  box (`FamilyBookDialog`). The backend image gained `fonts-dejavu-extra` (italics).
+- Limits: 600 photos (view) / 250 (print) per book, 2,000 people; the PDF is built in memory in
+  the request (a thread), not in the worker.
+- Follow-ups (not planned): a book of one branch (a person's ancestors or descendants, reusing
+  `lineage`); more photos per person (a second left page from the album); historical context on
+  the story page (the timeline's events of the person's lifetime); building big print editions
+  in the worker with a download link when ready; true bleed / crop marks for professional
+  printers; recipes and traditions as a closing chapter.
+
 ## Now: "You are in a family tree" (agreed 2026-10-12)
 
 The owner's request: a user should learn that they appear as a person in some tree, with a
@@ -149,7 +165,7 @@ and reveals other families' trees):
 
 - Family archive ZIP: offline static website, JSON + GEDCOM, Markdown, original media with manifest,
   README (uk / en); include family recipes and traditions (D117), which GEDCOM does not carry
-- Printable PDF family book
+- (Done early: printable PDF family book, D119.)
 - (Done early: GEDCOM export with an option to hide living people, D96.)
 - (Already done early: PNG / PDF download of the tree view, D88.)
 

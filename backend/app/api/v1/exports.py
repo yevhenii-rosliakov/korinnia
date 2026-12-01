@@ -1,27 +1,37 @@
-"""Exports of a tree: GEDCOM 5.5.1 (more formats come with the family archive, phase 11)."""
+"""Exports of a tree: GEDCOM 5.5.1 and the PDF family book (more formats come with the family
+archive, phase 11)."""
 
 from __future__ import annotations
 
 import re
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import quote
 
-from fastapi import APIRouter, Query, Response
+from fastapi import APIRouter, Depends, Query, Response
 
 from app.api.deps import ActorDep, SessionDep, TreeViewer, VisibilityDep
 from app.core.config import get_settings
+from app.core.enums import Language
+from app.exporters.book import Edition, build_book
 from app.exporters.gedcom import export_tree
 from app.services import audit
 from app.services.search_text import transliterate_uk
+from app.storage import Storage, get_storage
 
 router = APIRouter(prefix="/trees/{tree_id}/export", tags=["exports"])
 
 
-def _file_name(tree_name: str) -> str:
+def _file_name(tree_name: str, suffix: str = ".ged") -> str:
     base = re.sub(r'[\\/:*?"<>|]+', "", tree_name).strip()
     base = re.sub(r"\s+", "-", base)[:80] or "tree"
-    return f"{base}-{date.today().isoformat()}.ged"
+    return f"{base}-{date.today().isoformat()}{suffix}"
+
+
+def _attachment(name: str, fallback: str) -> str:
+    # Browsers without RFC 5987 support get a transliterated name ("rodyna-kovalenkiv-…").
+    ascii_name = transliterate_uk(name).encode("ascii", "ignore").decode() or fallback
+    return f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}"
 
 
 @router.get("/gedcom", response_class=Response)
@@ -54,16 +64,66 @@ async def export_gedcom(
         after={"format": "gedcom", "living": living},
     )
     await session.commit()
-    name = _file_name(tree.name)
-    # Browsers without RFC 5987 support get a transliterated name ("rodyna-kovalenkiv-…").
-    ascii_name = transliterate_uk(name).encode("ascii", "ignore").decode() or "tree.ged"
     return Response(
         content=text.encode("utf-8"),
         media_type="application/x-gedcom; charset=utf-8",
         headers={
-            "Content-Disposition": (
-                f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}"
-            ),
+            "Content-Disposition": _attachment(_file_name(tree.name), "tree.ged"),
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.get("/book", response_class=Response)
+async def export_book(
+    access: TreeViewer,
+    session: SessionDep,
+    actor: ActorDep,
+    seen: VisibilityDep,
+    storage: Annotated[Storage, Depends(get_storage)],
+    edition: Annotated[Edition, Query(description="view: light, for screens; print: 300 dpi")] = (
+        Edition.view
+    ),
+    lang: Language | None = None,
+    order: Literal["birth", "name"] = "birth",
+    living: Annotated[bool, Query(description="False: no pages about living people")] = True,
+    all_people: Annotated[
+        bool, Query(alias="all", description="False: only people with a photo or a life story")
+    ] = False,
+) -> Response:
+    """The family book as a PDF: a cover and contents, then a spread per person (main photo
+    on the left page, life story on the right) in the style of the person's era (D119).
+    Readers who see only the basics of living people get no pages about them."""
+    tree = access.tree
+    language = lang or (actor.user.preferred_language if actor.user else Language.uk)
+    pdf, count = await build_book(
+        session,
+        tree,
+        seen,
+        storage,
+        edition=edition,
+        language=language,
+        order=order,
+        include_living=living and not seen.restricted,
+        only_with_content=not all_people,
+        app_version=get_settings().app_version,
+    )
+    audit.record(
+        session,
+        actor,
+        "tree.export",
+        "tree",
+        tree.id,
+        tree_id=tree.id,
+        after={"format": "book", "edition": edition.value, "people": count},
+    )
+    await session.commit()
+    suffix = "-print.pdf" if edition == Edition.print else ".pdf"
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": _attachment(_file_name(tree.name, suffix), "family-book.pdf"),
             "Cache-Control": "no-store",
         },
     )

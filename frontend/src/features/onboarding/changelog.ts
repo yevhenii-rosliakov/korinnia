@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-01",
+    items: {
+      en: [
+        "Family book: “Book” in the tree’s Download box makes a PDF with a spread for every person — the main photo on the left, their life story on the right — each styled after the years they lived. Choose an edition for reading on screen or a 300 dpi one for printing.",
+      ],
+      uk: [
+        "Родинна книга: «Книга» в полі «Завантажити» на дереві створює PDF із розворотом для кожної людини — головне фото ліворуч, історія життя праворуч, — і кожен оформлено в стилі років, коли людина жила. Можна вибрати видання для перегляду на екрані або для друку (300 dpi).",
+      ],
+      pl: [
+        "Księga rodzinna: „Księga” w polu „Pobierz” na drzewie tworzy PDF z rozkładówką dla każdej osoby — główne zdjęcie po lewej, historia życia po prawej — w stylu lat, w których żyła. Do wyboru wydanie do czytania na ekranie albo do druku (300 dpi).",
+      ],
+    },
+  },
+  {
     id: "2026-10-29.5",
     items: {
       en: [

@@ -32,7 +32,7 @@ backend/app/
   jobs/          procrastinate app, tasks (media processing, demo family), worker
   storage/       local filesystem storage (atomic writes, SHA-256)
   importers/gedcom/  GEDCOM reader (parser, ANSEL, dates, records → plain data)
-  exporters/         GEDCOM export, iCalendar feed (ical.py, D115)
+  exporters/         GEDCOM export, iCalendar feed (ical.py, D115), PDF family book (book/, D119)
   seed.py, cli.py         demo family seeding; operator CLI (create-superadmin, disable-2fa)
   perf.py                 synthetic large trees for `make perf`
 backend/alembic/  migrations (run automatically on backend start)
@@ -130,6 +130,13 @@ plans/            this folder
   the builder side panel. (D86)
 - Tree export: PNG / PDF download of the whole tree from the canvas (html-to-image, own PDF
   writer in `lib/pdf.ts`). (D88)
+- Family book (D119): `exporters/book/` — `data.py` (people, names, vitals, family links, main
+  photo in a fixed number of queries, privacy applied, into plain dataclasses), `eras.py` (page
+  styles and photo frames as vector drawings, era by the middle of a life), `text.py` (uk / en /
+  pl words and dates, Markdown subset), `images.py` (photo per edition), `render.py` (fpdf2,
+  DejaVu fonts from the image); `build_book` renders in a thread and reads each photo through
+  the event loop when its page comes. Endpoint `GET /trees/{id}/export/book`;
+  frontend `features/tree/FamilyBookDialog.tsx`.
 
 ## Conventions
 
