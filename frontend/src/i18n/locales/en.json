@@ -209,6 +209,7 @@
     "after": "After"
   },
   "errors": {
+    "place_lookup_unavailable": "Searching places on the map is unavailable right now. Try later or create the place by hand.",
     "generic": "Something went wrong. Please try again.",
     "network": "Cannot reach the server. Check your connection.",
     "validation_error": "Please check the entered data.",
@@ -514,7 +515,9 @@
       "historicalName": "Former name",
       "until": "Until year",
       "addHistorical": "Add former name",
-      "from": "From year"
+      "from": "From year",
+      "fromMap": "Found on the map",
+      "saving": "Saving the place…"
     },
     "names": {
       "name": "Name {{n}}",

@@ -1,20 +1,12 @@
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Input } from "@/components/ui";
 import { lifeYears } from "@/lib/dates";
 import type { PersonSummary } from "@/lib/genealogy";
+import { useDebounced } from "@/lib/hooks";
 
 import { usePersonSearch } from "./api";
-
-function useDebounced<T>(value: T, ms: number): T {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const id = setTimeout(() => setDebounced(value), ms);
-    return () => clearTimeout(id);
-  }, [value, ms]);
-  return debounced;
-}
 
 /**
  * Accessible combobox searching people by name variant (Cyrillic/Latin), place or year.

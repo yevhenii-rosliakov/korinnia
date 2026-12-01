@@ -213,6 +213,7 @@
     "after": "Po"
   },
   "errors": {
+    "place_lookup_unavailable": "Wyszukiwanie miejsc na mapie jest teraz niedostępne. Spróbuj później lub utwórz miejsce ręcznie.",
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
     "network": "Brak połączenia z serwerem. Sprawdź połączenie.",
     "validation_error": "Sprawdź wprowadzone dane.",
@@ -520,7 +521,9 @@
       "historicalName": "Dawna nazwa",
       "until": "Do roku",
       "addHistorical": "Dodaj dawną nazwę",
-      "from": "Od roku"
+      "from": "Od roku",
+      "fromMap": "Znalezione na mapie",
+      "saving": "Zapisuję miejsce…"
     },
     "names": {
       "name": "Imię i nazwisko {{n}}",

@@ -8,7 +8,8 @@ from fastapi import APIRouter, Query, status
 from app.api.deps import ActorDep, PageParams, SessionDep, TreeEditor, TreeViewer, VisibilityDep
 from app.schemas.common import Page
 from app.schemas.place_pages import PlaceIndexItem, PlaceMergeIn, PlacePage
-from app.schemas.places import PlaceCreate, PlaceOut, PlaceUpdate
+from app.schemas.places import PlaceCreate, PlaceOut, PlaceSuggestion, PlaceUpdate
+from app.services import geocoding
 from app.services.genealogy import place_pages
 from app.services.genealogy import places as place_service
 
@@ -44,6 +45,17 @@ async def place_index(
     """Every place with the number of facts and people there, most first; `q` matches
     current and historical names in any script."""
     return await place_pages.place_index(session, access.tree.id, seen, q)
+
+
+@router.get("/lookup", response_model=list[PlaceSuggestion])
+async def lookup_places(
+    access: TreeEditor,
+    q: Annotated[str, Query(max_length=200)],
+    limit: Annotated[int, Query(ge=1, le=10)] = 6,
+) -> list[PlaceSuggestion]:
+    """Real-world places matching `q` from OpenStreetMap (D119), to create a place from;
+    empty when the lookup is turned off (`GEOCODER_URL=`)."""
+    return await geocoding.lookup(access.user.id, q, limit)
 
 
 @router.post("", response_model=PlaceOut, status_code=status.HTTP_201_CREATED)

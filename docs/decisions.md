@@ -519,3 +519,21 @@ Families asked for the classic genealogy forms besides the whole-family tree: a 
 
 The charts are plain SVG in React, no charting library: the fan is a few arc paths per ring (Ahnentafel numbering: father of n is 2n, mother 2n+1, biological parents first, a parent of unknown gender fills the free place), the pedigree is cards and elbow lines, the descendancy list is HTML (numbered d'Aboville by birth order, partners inline, generations foldable). Colours come from the theme tokens (`--k-sky-*` father's line, `--k-rose-*` mother's, `--k-branch` for lines), so light, dark, archive and Night all work; adoptive / step links are dashed as on the tree. A small pan / zoom wrapper (drag, wheel, pinch, buttons) gives the tree canvas's gestures without React Flow. Export reuses D88's approach: `html-to-image` draws the chart at its own size (not the current zoom) under a title strip, and `lib/pdf.ts` writes one page whose orientation follows the chart (a half fan comes out landscape). URLs (`/trees/:id/charts/fan/:personId?gen=6`, `…/pedigree/…`, `…/descendants/…`) are shareable and work for share-link visitors.
 
+### D119. Place lookup: real-world places from OpenStreetMap while typing, through the backend
+
+Typing "Київ" only offered the tree's own places, so every new place was typed in by hand
+with its region, country and map pin. **Decision:** the place field also suggests real-world
+places from Photon (OpenStreetMap data, built for search-as-you-type; the public Nominatim server
+forbids autocomplete). The backend asks it (`GET /places/lookup?q=`, editors only, `osm_tag=place`
+so only settlements, regions and countries), never the browser, so the CSP stays `'self'` and
+only the typed name leaves the server, without who asked. Picking one creates the place with
+name, region (oblast / voivodeship, left out when the city is its own region), country and
+coordinates, in the local language as OpenStreetMap stores them (Київ, Україна; Warszawa,
+Polska), which suits an archive. Suggestions the tree already has (same name and country) are
+hidden; the tree's places come first. Answers are cached in memory for a day; each user gets
+`GEOCODER_REQUESTS_PER_MINUTE` (30) lookups per process, typing is debounced (300 ms) and starts
+at two letters. `GEOCODER_URL` points at another Photon (self-hosted) or, empty, turns the lookup
+off. If the service is down the field still works with the tree's places and "create".
+**Consequences:** the backend makes its first outbound connection (documented for
+NetworkPolicies); httpx moved from dev to runtime dependencies. Historical names still come from
+the family, not the map.

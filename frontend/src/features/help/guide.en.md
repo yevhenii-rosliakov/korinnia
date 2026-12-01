@@ -104,7 +104,9 @@ Editors and administrators switch the tree from **View** to **Builder**.
 - **Dates** can be as exact as you know them: a year, a month, a full date, _about_, _before_,
   _after_ or _between_ two dates. The original wording ("at Easter 1888") can be kept as well.
   The app warns about impossible dates (a child born before a parent, a death before a birth).
-- **Places** are typed with autocomplete (current and historical names, any script); a new place
+- **Places** are typed with autocomplete (current and historical names, any script). Below the
+  tree's places, **Found on the map** lists real towns and villages from OpenStreetMap (Київ →
+  Київ, Україна) — pick one and it is saved with its region, country and map pin. A new place
   can get historical names ("Stanislau → Stanisławów → Ivano-Frankivsk") and a map pin.
 - **Drag** a card to arrange the tree: the whole branch (partners and descendants) moves with
   it; hold **Alt** to move a single card. Cards never overlap — others make room.

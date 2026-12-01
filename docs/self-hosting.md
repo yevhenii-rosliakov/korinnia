@@ -38,7 +38,9 @@ CloudNativePG cluster) and a ReadWriteMany volume for media. To build the images
 
 The chart can also create NetworkPolicies (`networkPolicies` in `values.yaml`); it ships none, so
 you define them for your cluster. The app only needs: ingress controller -> nginx :80, nginx ->
-backend :8000, backend and worker -> PostgreSQL, and DNS. It makes no other outbound connections.
+backend :8000, backend and worker -> PostgreSQL, and DNS. The only other outbound connection is
+the place lookup: backend -> `GEOCODER_URL` over HTTPS (port 443, `photon.komoot.io` by default);
+set `GEOCODER_URL` empty (`config.extraEnv` in the chart) to turn it off.
 
 Pods run hardened by default (`securityContext` in `values.yaml`): non-root, read-only root
 filesystem, no capabilities, RuntimeDefault seccomp, no ServiceAccount token. They meet Pod Security
@@ -64,6 +66,7 @@ All settings are environment variables; the full list with comments is in
 | `USERS_CAN_CREATE_TREES` | Let every user start their own trees (default `true`) |
 | `SESSION_TIMEOUT_MINUTES` | Sign users out after this long (default 480) |
 | `DEMO_LOGIN_ENABLED` | Public demo mode: throwaway accounts with a fresh demo family (default `false`) |
+| `GEOCODER_URL` | Photon server that suggests real-world places while typing a place name (default: the public `https://photon.komoot.io/api`; empty turns it off) |
 | `TRUSTED_PROXIES` | Networks whose `X-Forwarded-For` is believed (default: private networks) |
 | `WORKER_CONCURRENCY` | Number of jobs the worker runs in parallel |
 | `HTTP_PORT` | Host port for nginx |
