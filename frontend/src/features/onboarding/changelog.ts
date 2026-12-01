@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-01.2",
+    items: {
+      en: [
+        "Religion and nationality in the person editor now have drop-downs: common religions (Orthodox, Greek Catholic, Roman Catholic, Jewish and more) and every country; you can still type any other value.",
+      ],
+      uk: [
+        "Віросповідання й національність у редакторі людини тепер мають списки: поширені релігії (православ’я, греко-католицизм, римо-католицизм, юдаїзм та інші) і всі країни; можна й далі вписати будь-яке своє значення.",
+      ],
+      pl: [
+        "Wyznanie i narodowość w edytorze osoby mają teraz listy: popularne religie (prawosławie, grekokatolicyzm, rzymskokatolicyzm, judaizm i inne) oraz wszystkie kraje; nadal można wpisać dowolną własną wartość.",
+      ],
+    },
+  },
+  {
     id: "2026-12-01",
     items: {
       en: [
