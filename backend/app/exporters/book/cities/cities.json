@@ -1,0 +1,1013 @@
+[
+ {
+  "key": "kyiv",
+  "country": "ua",
+  "names": {
+   "uk": "Київ",
+   "pl": "Kijów",
+   "en": "Kyiv"
+  },
+  "aliases": [
+   "Киев",
+   "Kiev",
+   "Kijow"
+  ],
+  "lat": 50.4501,
+  "lon": 30.5234,
+  "regions": [
+   "київськ",
+   "киевск",
+   "kijowsk",
+   "kyiv oblast",
+   "kiev oblast",
+   "kyiv region",
+   "kiev governorate"
+  ]
+ },
+ {
+  "key": "kharkiv",
+  "country": "ua",
+  "names": {
+   "uk": "Харків",
+   "pl": "Charków",
+   "en": "Kharkiv"
+  },
+  "aliases": [
+   "Харьков",
+   "Kharkov"
+  ],
+  "lat": 49.9935,
+  "lon": 36.2304,
+  "regions": [
+   "харківськ",
+   "харьковск",
+   "charkowsk",
+   "kharkiv oblast",
+   "kharkov"
+  ]
+ },
+ {
+  "key": "odesa",
+  "country": "ua",
+  "names": {
+   "uk": "Одеса",
+   "pl": "Odessa",
+   "en": "Odesa"
+  },
+  "aliases": [
+   "Одесса",
+   "Odessa"
+  ],
+  "lat": 46.4825,
+  "lon": 30.7233,
+  "regions": [
+   "одеськ",
+   "одесск",
+   "odessk",
+   "odesa oblast",
+   "odessa oblast"
+  ]
+ },
+ {
+  "key": "dnipro",
+  "country": "ua",
+  "names": {
+   "uk": "Дніпро",
+   "pl": "Dniepr",
+   "en": "Dnipro"
+  },
+  "aliases": [
+   "Дніпропетровськ",
+   "Днепропетровск",
+   "Катеринослав",
+   "Екатеринослав",
+   "Jekaterynosław",
+   "Dnipropetrovsk",
+   "Yekaterinoslav"
+  ],
+  "lat": 48.4647,
+  "lon": 35.0462,
+  "regions": [
+   "дніпропетровськ",
+   "днепропетровск",
+   "катеринославськ",
+   "екатеринославск",
+   "dniepropietrowsk",
+   "dnipropetrovsk",
+   "dnipro oblast",
+   "yekaterinoslav"
+  ]
+ },
+ {
+  "key": "donetsk",
+  "country": "ua",
+  "names": {
+   "uk": "Донецьк",
+   "pl": "Donieck",
+   "en": "Donetsk"
+  },
+  "aliases": [
+   "Донецк",
+   "Юзівка",
+   "Юзовка",
+   "Сталіно",
+   "Сталино",
+   "Hughesovka"
+  ],
+  "lat": 48.0159,
+  "lon": 37.8028,
+  "regions": [
+   "донецьк",
+   "донецк",
+   "donieck",
+   "donetsk oblast"
+  ]
+ },
+ {
+  "key": "zaporizhzhia",
+  "country": "ua",
+  "names": {
+   "uk": "Запоріжжя",
+   "pl": "Zaporoże",
+   "en": "Zaporizhzhia"
+  },
+  "aliases": [
+   "Запорожье",
+   "Олександрівськ",
+   "Александровск"
+  ],
+  "lat": 47.8388,
+  "lon": 35.1396,
+  "regions": [
+   "запорізьк",
+   "запорожск",
+   "zaporosk",
+   "zaporizhzhia oblast"
+  ]
+ },
+ {
+  "key": "lviv",
+  "country": "ua",
+  "names": {
+   "uk": "Львів",
+   "pl": "Lwów",
+   "en": "Lviv"
+  },
+  "aliases": [
+   "Львов",
+   "Lemberg",
+   "Lwow",
+   "Lvov"
+  ],
+  "lat": 49.8397,
+  "lon": 24.0297,
+  "regions": [
+   "львівськ",
+   "львовск",
+   "lwowsk",
+   "lviv oblast",
+   "lvov oblast",
+   "галичин",
+   "galicja",
+   "galicia"
+  ]
+ },
+ {
+  "key": "kryvyi_rih",
+  "country": "ua",
+  "names": {
+   "uk": "Кривий Ріг",
+   "pl": "Krzywy Róg",
+   "en": "Kryvyi Rih"
+  },
+  "aliases": [
+   "Кривой Рог"
+  ],
+  "lat": 47.9105,
+  "lon": 33.3918
+ },
+ {
+  "key": "mykolaiv",
+  "country": "ua",
+  "names": {
+   "uk": "Миколаїв",
+   "pl": "Mikołajów",
+   "en": "Mykolaiv"
+  },
+  "aliases": [
+   "Николаев",
+   "Nikolaev"
+  ],
+  "lat": 46.975,
+  "lon": 31.9946,
+  "regions": [
+   "миколаївськ",
+   "николаевск",
+   "mikołajowsk",
+   "mykolaiv oblast"
+  ]
+ },
+ {
+  "key": "mariupol",
+  "country": "ua",
+  "names": {
+   "uk": "Маріуполь",
+   "pl": "Mariupol",
+   "en": "Mariupol"
+  },
+  "aliases": [
+   "Мариуполь",
+   "Жданов"
+  ],
+  "lat": 47.0971,
+  "lon": 37.5434
+ },
+ {
+  "key": "luhansk",
+  "country": "ua",
+  "names": {
+   "uk": "Луганськ",
+   "pl": "Ługańsk",
+   "en": "Luhansk"
+  },
+  "aliases": [
+   "Луганск",
+   "Ворошиловград",
+   "Lugansk"
+  ],
+  "lat": 48.574,
+  "lon": 39.3078,
+  "regions": [
+   "луганськ",
+   "луганск",
+   "ługańsk",
+   "luhansk oblast",
+   "ворошиловградськ"
+  ]
+ },
+ {
+  "key": "vinnytsia",
+  "country": "ua",
+  "names": {
+   "uk": "Вінниця",
+   "pl": "Winnica",
+   "en": "Vinnytsia"
+  },
+  "aliases": [
+   "Винница",
+   "Vinnitsa"
+  ],
+  "lat": 49.2331,
+  "lon": 28.4682,
+  "regions": [
+   "вінницьк",
+   "винницк",
+   "winnick",
+   "vinnytsia oblast"
+  ]
+ },
+ {
+  "key": "poltava",
+  "country": "ua",
+  "names": {
+   "uk": "Полтава",
+   "pl": "Połtawa",
+   "en": "Poltava"
+  },
+  "aliases": [],
+  "lat": 49.5883,
+  "lon": 34.5514,
+  "regions": [
+   "полтавськ",
+   "полтавск",
+   "połtawsk",
+   "poltava oblast",
+   "poltava governorate"
+  ]
+ },
+ {
+  "key": "chernihiv",
+  "country": "ua",
+  "names": {
+   "uk": "Чернігів",
+   "pl": "Czernihów",
+   "en": "Chernihiv"
+  },
+  "aliases": [
+   "Чернигов",
+   "Chernigov"
+  ],
+  "lat": 51.4982,
+  "lon": 31.2893,
+  "regions": [
+   "чернігівськ",
+   "черниговск",
+   "czernihowsk",
+   "chernihiv oblast",
+   "chernigov governorate"
+  ]
+ },
+ {
+  "key": "cherkasy",
+  "country": "ua",
+  "names": {
+   "uk": "Черкаси",
+   "pl": "Czerkasy",
+   "en": "Cherkasy"
+  },
+  "aliases": [
+   "Черкассы"
+  ],
+  "lat": 49.4444,
+  "lon": 32.0598,
+  "regions": [
+   "черкаськ",
+   "черкасск",
+   "czerkask",
+   "cherkasy oblast"
+  ]
+ },
+ {
+  "key": "zhytomyr",
+  "country": "ua",
+  "names": {
+   "uk": "Житомир",
+   "pl": "Żytomierz",
+   "en": "Zhytomyr"
+  },
+  "aliases": [
+   "Zhitomir"
+  ],
+  "lat": 50.2547,
+  "lon": 28.6587,
+  "regions": [
+   "житомирськ",
+   "житомирск",
+   "żytomiersk",
+   "zhytomyr oblast",
+   "волинська губерн",
+   "волынская губерн",
+   "volhynian governorate"
+  ]
+ },
+ {
+  "key": "sumy",
+  "country": "ua",
+  "names": {
+   "uk": "Суми",
+   "pl": "Sumy",
+   "en": "Sumy"
+  },
+  "aliases": [
+   "Сумы"
+  ],
+  "lat": 50.9077,
+  "lon": 34.7981,
+  "regions": [
+   "сумськ",
+   "сумск",
+   "sumsk",
+   "sumy oblast"
+  ]
+ },
+ {
+  "key": "khmelnytskyi",
+  "country": "ua",
+  "names": {
+   "uk": "Хмельницький",
+   "pl": "Chmielnicki",
+   "en": "Khmelnytskyi"
+  },
+  "aliases": [
+   "Хмельницкий",
+   "Проскурів",
+   "Проскуров",
+   "Płoskirów",
+   "Proskurov"
+  ],
+  "lat": 49.4229,
+  "lon": 26.9871,
+  "regions": [
+   "хмельницьк",
+   "хмельницк",
+   "chmielnick",
+   "khmelnytskyi oblast",
+   "кам'янець-подільська область"
+  ]
+ },
+ {
+  "key": "chernivtsi",
+  "country": "ua",
+  "names": {
+   "uk": "Чернівці",
+   "pl": "Czerniowce",
+   "en": "Chernivtsi"
+  },
+  "aliases": [
+   "Черновцы",
+   "Czernowitz",
+   "Cernăuți"
+  ],
+  "lat": 48.2915,
+  "lon": 25.9403,
+  "regions": [
+   "чернівецьк",
+   "черновицк",
+   "czerniowieck",
+   "chernivtsi oblast",
+   "буковин",
+   "bukowin",
+   "bukovina"
+  ]
+ },
+ {
+  "key": "rivne",
+  "country": "ua",
+  "names": {
+   "uk": "Рівне",
+   "pl": "Równe",
+   "en": "Rivne"
+  },
+  "aliases": [
+   "Ровно",
+   "Rovno"
+  ],
+  "lat": 50.6199,
+  "lon": 26.2516,
+  "regions": [
+   "рівненськ",
+   "ровенск",
+   "rówieńsk",
+   "rivne oblast"
+  ]
+ },
+ {
+  "key": "ivano_frankivsk",
+  "country": "ua",
+  "names": {
+   "uk": "Івано-Франківськ",
+   "pl": "Iwano-Frankiwsk",
+   "en": "Ivano-Frankivsk"
+  },
+  "aliases": [
+   "Ивано-Франковск",
+   "Станиславів",
+   "Станислав",
+   "Stanisławów",
+   "Stanislau"
+  ],
+  "lat": 48.9226,
+  "lon": 24.7111,
+  "regions": [
+   "івано-франківськ",
+   "ивано-франковск",
+   "iwano-frankiwsk",
+   "ivano-frankivsk oblast",
+   "станіславськ",
+   "stanisławowsk"
+  ]
+ },
+ {
+  "key": "ternopil",
+  "country": "ua",
+  "names": {
+   "uk": "Тернопіль",
+   "pl": "Tarnopol",
+   "en": "Ternopil"
+  },
+  "aliases": [
+   "Тернополь"
+  ],
+  "lat": 49.5535,
+  "lon": 25.5948,
+  "regions": [
+   "тернопільськ",
+   "тернопольск",
+   "tarnopolsk",
+   "ternopil oblast"
+  ]
+ },
+ {
+  "key": "lutsk",
+  "country": "ua",
+  "names": {
+   "uk": "Луцьк",
+   "pl": "Łuck",
+   "en": "Lutsk"
+  },
+  "aliases": [
+   "Луцк"
+  ],
+  "lat": 50.7472,
+  "lon": 25.3254,
+  "regions": [
+   "волинська область",
+   "волинська обл",
+   "волынская област",
+   "wołyńsk",
+   "volyn oblast"
+  ]
+ },
+ {
+  "key": "uzhhorod",
+  "country": "ua",
+  "names": {
+   "uk": "Ужгород",
+   "pl": "Użhorod",
+   "en": "Uzhhorod"
+  },
+  "aliases": [
+   "Ungvár",
+   "Uzhgorod"
+  ],
+  "lat": 48.6208,
+  "lon": 22.2879,
+  "regions": [
+   "закарпатськ",
+   "закарпатск",
+   "zakarpack",
+   "zakarpattia",
+   "transcarpathia"
+  ]
+ },
+ {
+  "key": "kropyvnytskyi",
+  "country": "ua",
+  "names": {
+   "uk": "Кропивницький",
+   "pl": "Kropywnycki",
+   "en": "Kropyvnytskyi"
+  },
+  "aliases": [
+   "Кіровоград",
+   "Кировоград",
+   "Єлисаветград",
+   "Елисаветград",
+   "Kirovohrad",
+   "Elisavetgrad"
+  ],
+  "lat": 48.5079,
+  "lon": 32.2623,
+  "regions": [
+   "кіровоградськ",
+   "кировоградск",
+   "kirowohradsk",
+   "kirovohrad oblast",
+   "kropyvnytskyi oblast"
+  ]
+ },
+ {
+  "key": "kherson",
+  "country": "ua",
+  "names": {
+   "uk": "Херсон",
+   "pl": "Chersoń",
+   "en": "Kherson"
+  },
+  "aliases": [],
+  "lat": 46.6354,
+  "lon": 32.6169,
+  "regions": [
+   "херсонськ",
+   "херсонск",
+   "chersońsk",
+   "kherson oblast",
+   "kherson governorate"
+  ]
+ },
+ {
+  "key": "simferopol",
+  "country": "ua",
+  "names": {
+   "uk": "Сімферополь",
+   "pl": "Symferopol",
+   "en": "Simferopol"
+  },
+  "aliases": [
+   "Симферополь"
+  ],
+  "lat": 44.9521,
+  "lon": 34.1024,
+  "regions": [
+   "крим",
+   "крым",
+   "krym",
+   "crimea",
+   "таврійськ",
+   "таврическ",
+   "taurida"
+  ]
+ },
+ {
+  "key": "sevastopol",
+  "country": "ua",
+  "names": {
+   "uk": "Севастополь",
+   "pl": "Sewastopol",
+   "en": "Sevastopol"
+  },
+  "aliases": [],
+  "lat": 44.6166,
+  "lon": 33.5254
+ },
+ {
+  "key": "kamianets",
+  "country": "ua",
+  "names": {
+   "uk": "Кам'янець-Подільський",
+   "pl": "Kamieniec Podolski",
+   "en": "Kamianets-Podilskyi"
+  },
+  "aliases": [
+   "Каменец-Подольский",
+   "Kamenets-Podolsky"
+  ],
+  "lat": 48.6845,
+  "lon": 26.5856,
+  "regions": [
+   "подільська губерн",
+   "подольская губерн",
+   "podolia governorate"
+  ]
+ },
+ {
+  "key": "warszawa",
+  "country": "pl",
+  "names": {
+   "uk": "Варшава",
+   "pl": "Warszawa",
+   "en": "Warsaw"
+  },
+  "aliases": [
+   "Варшава",
+   "Warschau"
+  ],
+  "lat": 52.2297,
+  "lon": 21.0122,
+  "regions": [
+   "mazowieck",
+   "мазовецьк",
+   "masovian",
+   "warszawsk"
+  ]
+ },
+ {
+  "key": "krakow",
+  "country": "pl",
+  "names": {
+   "uk": "Краків",
+   "pl": "Kraków",
+   "en": "Krakow"
+  },
+  "aliases": [
+   "Краков",
+   "Krakau",
+   "Cracow"
+  ],
+  "lat": 50.0647,
+  "lon": 19.945,
+  "regions": [
+   "małopolsk",
+   "малопольськ",
+   "lesser poland",
+   "krakowsk"
+  ]
+ },
+ {
+  "key": "lodz",
+  "country": "pl",
+  "names": {
+   "uk": "Лодзь",
+   "pl": "Łódź",
+   "en": "Lodz"
+  },
+  "aliases": [
+   "Lodsch"
+  ],
+  "lat": 51.7592,
+  "lon": 19.456,
+  "regions": [
+   "łódzk",
+   "лодзинськ",
+   "łódź voivodeship",
+   "lodz voivodeship"
+  ]
+ },
+ {
+  "key": "wroclaw",
+  "country": "pl",
+  "names": {
+   "uk": "Вроцлав",
+   "pl": "Wrocław",
+   "en": "Wroclaw"
+  },
+  "aliases": [
+   "Breslau"
+  ],
+  "lat": 51.1079,
+  "lon": 17.0385,
+  "regions": [
+   "dolnośląsk",
+   "нижньосілезьк",
+   "lower silesian"
+  ]
+ },
+ {
+  "key": "poznan",
+  "country": "pl",
+  "names": {
+   "uk": "Познань",
+   "pl": "Poznań",
+   "en": "Poznan"
+  },
+  "aliases": [
+   "Posen"
+  ],
+  "lat": 52.4064,
+  "lon": 16.9252,
+  "regions": [
+   "wielkopolsk",
+   "великопольськ",
+   "greater poland",
+   "poznańsk"
+  ]
+ },
+ {
+  "key": "gdansk",
+  "country": "pl",
+  "names": {
+   "uk": "Гданськ",
+   "pl": "Gdańsk",
+   "en": "Gdansk"
+  },
+  "aliases": [
+   "Danzig",
+   "Гданьск"
+  ],
+  "lat": 54.352,
+  "lon": 18.6466,
+  "regions": [
+   "pomorskie",
+   "поморськ",
+   "pomeranian voivodeship"
+  ]
+ },
+ {
+  "key": "szczecin",
+  "country": "pl",
+  "names": {
+   "uk": "Щецин",
+   "pl": "Szczecin",
+   "en": "Szczecin"
+  },
+  "aliases": [
+   "Stettin"
+  ],
+  "lat": 53.4285,
+  "lon": 14.5528,
+  "regions": [
+   "zachodniopomorsk",
+   "західнопоморськ",
+   "west pomeranian"
+  ]
+ },
+ {
+  "key": "bydgoszcz",
+  "country": "pl",
+  "names": {
+   "uk": "Бидгощ",
+   "pl": "Bydgoszcz",
+   "en": "Bydgoszcz"
+  },
+  "aliases": [
+   "Bromberg"
+  ],
+  "lat": 53.1235,
+  "lon": 18.0084,
+  "regions": [
+   "kujawsko-pomorsk",
+   "куявсько-поморськ",
+   "kuyavian-pomeranian"
+  ]
+ },
+ {
+  "key": "lublin",
+  "country": "pl",
+  "names": {
+   "uk": "Люблін",
+   "pl": "Lublin",
+   "en": "Lublin"
+  },
+  "aliases": [
+   "Люблин"
+  ],
+  "lat": 51.2465,
+  "lon": 22.5684,
+  "regions": [
+   "lubelsk",
+   "люблінськ",
+   "lublin voivodeship"
+  ]
+ },
+ {
+  "key": "bialystok",
+  "country": "pl",
+  "names": {
+   "uk": "Білосток",
+   "pl": "Białystok",
+   "en": "Bialystok"
+  },
+  "aliases": [
+   "Белосток"
+  ],
+  "lat": 53.1325,
+  "lon": 23.1688,
+  "regions": [
+   "podlask",
+   "підляськ",
+   "podlaskie",
+   "białostock"
+  ]
+ },
+ {
+  "key": "katowice",
+  "country": "pl",
+  "names": {
+   "uk": "Катовиці",
+   "pl": "Katowice",
+   "en": "Katowice"
+  },
+  "aliases": [
+   "Kattowitz"
+  ],
+  "lat": 50.2649,
+  "lon": 19.0238,
+  "regions": [
+   "śląskie",
+   "сілезьк",
+   "silesian voivodeship"
+  ]
+ },
+ {
+  "key": "gdynia",
+  "country": "pl",
+  "names": {
+   "uk": "Гдиня",
+   "pl": "Gdynia",
+   "en": "Gdynia"
+  },
+  "aliases": [
+   "Gdingen"
+  ],
+  "lat": 54.5189,
+  "lon": 18.5305
+ },
+ {
+  "key": "czestochowa",
+  "country": "pl",
+  "names": {
+   "uk": "Ченстохова",
+   "pl": "Częstochowa",
+   "en": "Czestochowa"
+  },
+  "aliases": [
+   "Ченстохов"
+  ],
+  "lat": 50.8118,
+  "lon": 19.1203
+ },
+ {
+  "key": "torun",
+  "country": "pl",
+  "names": {
+   "uk": "Торунь",
+   "pl": "Toruń",
+   "en": "Torun"
+  },
+  "aliases": [
+   "Thorn"
+  ],
+  "lat": 53.0138,
+  "lon": 18.5984
+ },
+ {
+  "key": "rzeszow",
+  "country": "pl",
+  "names": {
+   "uk": "Ряшів",
+   "pl": "Rzeszów",
+   "en": "Rzeszow"
+  },
+  "aliases": [
+   "Жешув"
+  ],
+  "lat": 50.0412,
+  "lon": 21.9991,
+  "regions": [
+   "podkarpack",
+   "підкарпатськ",
+   "subcarpathian",
+   "rzeszowsk"
+  ]
+ },
+ {
+  "key": "przemysl",
+  "country": "pl",
+  "names": {
+   "uk": "Перемишль",
+   "pl": "Przemyśl",
+   "en": "Przemysl"
+  },
+  "aliases": [
+   "Перемышль"
+  ],
+  "lat": 49.7838,
+  "lon": 22.7678
+ },
+ {
+  "key": "kielce",
+  "country": "pl",
+  "names": {
+   "uk": "Кельце",
+   "pl": "Kielce",
+   "en": "Kielce"
+  },
+  "aliases": [
+   "Кельцы"
+  ],
+  "lat": 50.8661,
+  "lon": 20.6286,
+  "regions": [
+   "świętokrzysk",
+   "свентокшиськ",
+   "holy cross",
+   "kieleck"
+  ]
+ },
+ {
+  "key": "olsztyn",
+  "country": "pl",
+  "names": {
+   "uk": "Ольштин",
+   "pl": "Olsztyn",
+   "en": "Olsztyn"
+  },
+  "aliases": [
+   "Allenstein"
+  ],
+  "lat": 53.7784,
+  "lon": 20.4801,
+  "regions": [
+   "warmińsko-mazursk",
+   "вармінсько-мазурськ",
+   "warmian-masurian"
+  ]
+ },
+ {
+  "key": "opole",
+  "country": "pl",
+  "names": {
+   "uk": "Ополе",
+   "pl": "Opole",
+   "en": "Opole"
+  },
+  "aliases": [
+   "Oppeln"
+  ],
+  "lat": 50.6751,
+  "lon": 17.9213,
+  "regions": [
+   "opolsk",
+   "опольськ",
+   "opole voivodeship"
+  ]
+ },
+ {
+  "key": "zamosc",
+  "country": "pl",
+  "names": {
+   "uk": "Замостя",
+   "pl": "Zamość",
+   "en": "Zamosc"
+  },
+  "aliases": [
+   "Замосць"
+  ],
+  "lat": 50.7231,
+  "lon": 23.252
+ },
+ {
+  "key": "chelm",
+  "country": "pl",
+  "names": {
+   "uk": "Холм",
+   "pl": "Chełm",
+   "en": "Chelm"
+  },
+  "aliases": [
+   "Хелм"
+  ],
+  "lat": 51.1431,
+  "lon": 23.4712
+ }
+]

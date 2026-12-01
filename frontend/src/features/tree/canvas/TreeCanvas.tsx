@@ -43,6 +43,7 @@ import { exportFileName, exportTree, type ExportFormat } from "./exportTree";
 import { FullDetail } from "./detail";
 import { COUPLE_HEIGHT, type CoupleFlowNode } from "./nodes";
 import { separate } from "./overlap";
+import { FamilyBookDialog } from "../FamilyBookDialog";
 import { GedcomExportDialog } from "../GedcomExportDialog";
 import { computeLayout } from "./layout";
 import {
@@ -122,6 +123,7 @@ function CanvasInner({
   // While exporting, every card is rendered and nothing is highlighted.
   const [exporting, setExporting] = useState<ExportFormat | null>(null);
   const [gedcom, setGedcom] = useState(false);
+  const [book, setBook] = useState(false);
   const me = useMe();
   const focusPerson = exporting ? null : (hovered ?? selectedId ?? null);
   const lit = useMemo(() => (focusPerson ? lineage(rel, focusPerson) : null), [rel, focusPerson]);
@@ -725,10 +727,21 @@ function CanvasInner({
                   GEDCOM
                 </Button>
               )}
+              {me.data && (
+                <Button
+                  variant="ghost"
+                  className="px-2 py-0.5 text-xs"
+                  title={t("familyBook.title")}
+                  onClick={() => setBook(true)}
+                >
+                  {t("familyBook.button")}
+                </Button>
+              )}
             </div>
           </Panel>
         )}
         {gedcom && <GedcomExportDialog treeId={treeId} onClose={() => setGedcom(false)} />}
+        {book && <FamilyBookDialog treeId={treeId} onClose={() => setBook(false)} />}
         <Controls showInteractive={false} fitViewOptions={{ padding: 0.15, duration: 300 }} />
         <MiniMap
           bgColor="var(--k-surface)"

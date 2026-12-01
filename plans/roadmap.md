@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-10-29 (privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
+_Last updated: 2026-12-01 (family album as PDF with city views D119; earlier: privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
 
 Korinnia (Коріння) is a self-hosted family archive and interactive family tree. It is delivered in
 11 phases; after each phase the work stops for review before the next one starts.
@@ -130,6 +130,35 @@ Korinnia (Коріння) is a self-hosted family archive and interactive family
 - Follow-ups (not planned): an hourglass chart (ancestors and descendants together);
   descendants as a drawn chart, not only a list; vector PDF (today an image, as in D88).
 
+## Family album as PDF (done 2026-12-01, D119)
+
+- "Album" in the tree's Download box (`FamilyBookDialog`; called "book" in the code:
+  `GET /trees/{id}/export/book`, `exporters/book`, fpdf2): cover, contents, a spread per person
+  (main photo on the left page, facts + family + life story on the right). Page style by the
+  middle of the person's life (imperial ≤1879, Art Nouveau ≤1917, Art Deco ≤1945, album ≤1990,
+  modern; "timeless" when undated).
+- Behind the pages: an almost transparent vintage view of the city where the person was born
+  (left page) and lived (right page: latest residence, else place of death) — 50 big cities of
+  Ukraine and Poland in `exporters/book/cities/` (`cities.json`; images and credits from
+  Wikimedia Commons, public domain only, listed in `cities/README.md` and on the album's last
+  page). A place matches the nearest city within 60 km, or by name (also historical) when it
+  has no coordinates, else the main city of its region (oblast / voivodeship / gubernia from
+  the place's region or full name). No city: a faint era pattern (damask, lilies, fans, atomic
+  stars, dots).
+- Family branches (`exporters/book/branches.py`): the 8 largest surname lines by birth (≥ 3
+  people) get a colour on the photo frame, a ribbon on the story page and a dot + legend in the
+  contents, softened for older eras.
+- Editions: `view` (web version, ≈150 dpi, backgrounds 120 dpi, opens as spreads) and `print`
+  (original at 300 dpi, backgrounds 200 dpi, wider inner margin). The backend image gained
+  `fonts-dejavu-extra` (italics).
+- Limits: 600 photos (view) / 250 (print) per album, 2,000 people; built in memory in the
+  request (a thread), not in the worker.
+- Follow-ups (not planned): more cities (Belarus, Lithuania, Moldova, emigration cities such as
+  Winnipeg, Toronto, Chicago, New York); a per-place choice of view; an album of one branch
+  (a person's ancestors or descendants, reusing `lineage`); more photos per person; historical
+  context on the story page; big print editions in the worker with a download link; bleed /
+  crop marks for professional printers; recipes and traditions as a closing chapter.
+
 ## Now: "You are in a family tree" (agreed 2026-10-12)
 
 The owner's request: a user should learn that they appear as a person in some tree, with a
@@ -149,7 +178,7 @@ and reveals other families' trees):
 
 - Family archive ZIP: offline static website, JSON + GEDCOM, Markdown, original media with manifest,
   README (uk / en); include family recipes and traditions (D117), which GEDCOM does not carry
-- Printable PDF family book
+- (Done early: printable PDF family album with city views, D119.)
 - (Done early: GEDCOM export with an option to hide living people, D96.)
 - (Already done early: PNG / PDF download of the tree view, D88.)
 

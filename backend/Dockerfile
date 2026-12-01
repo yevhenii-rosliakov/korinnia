@@ -11,9 +11,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
     PATH="/opt/venv/bin:$PATH"
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /usr/local/bin/uv
-# Media processing tools: ffmpeg (audio/video previews), poppler (PDF thumbnails).
+# Media processing tools: ffmpeg (audio/video previews), poppler (PDF thumbnails);
+# DejaVu fonts (with italics, -extra) for the PDF family book.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ffmpeg poppler-utils fonts-dejavu-core \
+ && apt-get install -y --no-install-recommends ffmpeg poppler-utils fonts-dejavu-core fonts-dejavu-extra \
  && rm -rf /var/lib/apt/lists/*
 # uv installs everything (the base image's Python must match requires-python: no downloads);
 # pip is unused and only adds its bundled packages to vulnerability scans.
