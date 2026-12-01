@@ -82,6 +82,13 @@ class Settings(BaseSettings):
     # Calendar feeds (D115): fetches per feed per hour (calendar apps poll every few hours).
     calendar_feed_requests_per_hour: int = 60
 
+    # --- Place lookup (D120) -------------------------------------------------------
+    # Photon (OpenStreetMap) search API that suggests real-world places while typing a place
+    # name. Point it at your own Photon server, or set it empty to turn the lookup off.
+    geocoder_url: str = "https://photon.komoot.io/api"
+    # Lookups per user per minute (per backend process), so typing never floods the service.
+    geocoder_requests_per_minute: int = 30
+
     # --- Bootstrap ----------------------------------------------------------------
     superadmin_email: str | None = None
     superadmin_password: SecretStr | None = None

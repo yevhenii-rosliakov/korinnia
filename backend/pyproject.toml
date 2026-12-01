@@ -25,6 +25,7 @@ dependencies = [
     "filetype>=1.2.0",
     "python-multipart>=0.0.32",
     "cryptography>=46",
+    "httpx>=0.28",
     "fpdf2>=2.8",
 ]
 
@@ -33,7 +34,6 @@ dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
-    "httpx>=0.28",
     "ruff>=0.8",
     "mypy>=1.13",
     "pre-commit>=4.0",

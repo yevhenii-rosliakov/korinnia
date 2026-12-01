@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-12-01 (family album as PDF with city views D119; earlier: privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
+_Last updated: 2026-12-01 (family album as PDF with city views D119, place lookup from OpenStreetMap D120; earlier: privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
 
 Korinnia (Коріння) is a self-hosted family archive and interactive family tree. It is delivered in
 11 phases; after each phase the work stops for review before the next one starts.
@@ -109,6 +109,16 @@ Korinnia (Коріння) is a self-hosted family archive and interactive family
 - Follow-ups (not planned): match stories by declined forms of place names (Ukrainian cases);
   suggest likely duplicate places (same name / within 1 km); an album filter by place (see the
   family album follow-ups).
+
+## Place lookup (done 2026-12-01, D120)
+
+- Typing a place name suggests real-world places from Photon / OpenStreetMap (through the backend,
+  `GET /places/lookup`); picking one creates the place with region, country and map pin.
+  `GEOCODER_URL` (empty = off), `GEOCODER_REQUESTS_PER_MINUTE`.
+- Not done: keyboard navigation in the place dropdown (the person combobox has it); no E2E test
+  (it would depend on the public Photon server; the backend tests use a fake one). Possible
+  follow-ups: names in the reader's language (Photon's public server only offers local, en, de,
+  fr); a lookup on the place page's "Edit place" to fill in the pin for older places.
 
 ## Family recipes and traditions (done 2026-10-29, D117)
 

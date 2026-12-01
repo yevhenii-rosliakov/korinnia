@@ -3,13 +3,21 @@ import { useTranslation } from "react-i18next";
 
 import { Button, Dialog, ErrorAlert, Field, Input } from "@/components/ui";
 import type { HistoricalName, Place, PlaceSummary } from "@/lib/genealogy";
+import { useDebounced } from "@/lib/hooks";
 
 import { useUpdatePlace } from "@/features/places/api";
 
-import { useCreatePlace, usePlaceSearch } from "./api";
+import { useCreatePlace, usePlaceLookup, usePlaceSearch, type PlaceSuggestion } from "./api";
 import { MapPicker, type LatLon } from "./MapPicker";
 
-/** Place autocomplete (current + historical names, any script) with "create new place". */
+const same = (a: string | null | undefined, b: string | null | undefined) =>
+  (a ?? "").trim().toLocaleLowerCase() === (b ?? "").trim().toLocaleLowerCase();
+
+/**
+ * Place autocomplete: the tree's places (current + historical names, any script), then
+ * real-world places from OpenStreetMap (D120), saved to the tree when picked, then
+ * "create new place".
+ */
 export function PlaceInput({
   treeId,
   label,
@@ -27,6 +35,24 @@ export function PlaceInput({
   const [creating, setCreating] = useState(false);
   const search = usePlaceSearch(treeId, text.trim());
   const results = open ? (search.data?.items ?? []) : [];
+  const query = useDebounced(text.trim(), 300);
+  const lookup = usePlaceLookup(treeId, query, open);
+  const create = useCreatePlace(treeId);
+  // Hide world places the tree already has (same name and country).
+  const suggestions = (open && query === text.trim() ? (lookup.data ?? []) : []).filter(
+    (s) => !results.some((p) => same(p.name, s.name) && same(p.country, s.country)),
+  );
+
+  const pick = (s: PlaceSuggestion) => {
+    const { kind: _kind, ...body } = s;
+    create.mutate(body, {
+      onSuccess: (p) => {
+        onChange(p);
+        setText("");
+      },
+    });
+    setOpen(false);
+  };
 
   if (value) {
     return (
@@ -94,6 +120,32 @@ export function PlaceInput({
               </div>
             </li>
           ))}
+          {suggestions.length > 0 && (
+            <li
+              role="presentation"
+              className="text-bark-700 border-bark-100 mt-1 border-t px-3 pt-2 pb-1 text-xs font-medium"
+            >
+              {t("builder.place.fromMap")}
+            </li>
+          )}
+          {suggestions.map((s) => (
+            <li
+              key={`${s.latitude},${s.longitude}`}
+              role="option"
+              aria-selected={false}
+              className="hover:bg-bark-100 cursor-pointer px-3 py-2 text-sm"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(s);
+              }}
+            >
+              <div>
+                {s.name}
+                {s.country && <span className="text-bark-700">, {s.country}</span>}
+              </div>
+              {s.region && <div className="text-bark-700 text-xs">{s.region}</div>}
+            </li>
+          ))}
           <li
             role="option"
             aria-selected={false}
@@ -109,8 +161,20 @@ export function PlaceInput({
               ? t("builder.place.createNamed", { name: text.trim() })
               : t("builder.place.create")}
           </li>
+          {lookup.isError && (
+            <li role="presentation" className="text-bark-700 px-3 pt-1 text-xs">
+              {t("errors.place_lookup_unavailable")}
+            </li>
+          )}
+          {suggestions.length > 0 && (
+            <li role="presentation" className="text-bark-700 px-3 pt-1 text-[11px]">
+              © OpenStreetMap
+            </li>
+          )}
         </ul>
       )}
+      {create.isPending && <p className="text-bark-700 text-xs">{t("builder.place.saving")}</p>}
+      <ErrorAlert error={create.error} />
       {creating && (
         <PlaceDialog
           treeId={treeId}

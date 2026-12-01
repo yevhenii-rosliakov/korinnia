@@ -54,3 +54,15 @@ class PlaceOut(PlaceSummary):
     notes: str | None
     created_at: datetime
     updated_at: datetime
+
+
+class PlaceSuggestion(BaseModel):
+    """A real-world place found by the place lookup (D120), not yet saved in the tree."""
+
+    name: str
+    region: str | None = None
+    country: str | None = None
+    latitude: Decimal
+    longitude: Decimal
+    # OpenStreetMap `place` value: city, town, village, hamlet, state, country, …
+    kind: str | None = None

@@ -27,6 +27,8 @@ x-backend-env: &backend-env
   SESSION_TIMEOUT_MINUTES: ${SESSION_TIMEOUT_MINUTES:-480}
   DEMO_LOGIN_ENABLED: ${DEMO_LOGIN_ENABLED:-false}
   DEMO_SESSION_TIMEOUT_MINUTES: ${DEMO_SESSION_TIMEOUT_MINUTES:-30}
+  # Unset: the public Photon server; set empty to turn the place lookup off.
+  GEOCODER_URL: ${GEOCODER_URL-https://photon.komoot.io/api}
 
 services:
   postgres:

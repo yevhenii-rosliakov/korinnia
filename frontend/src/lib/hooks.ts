@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ApiError } from "./api";
@@ -42,4 +43,14 @@ export function useFormatBytes() {
       maximumFractionDigits: n < 10 && i > 0 ? 1 : 0,
     }).format(n);
   };
+}
+
+/** `value`, once it has stopped changing for `ms` milliseconds (search-as-you-type). */
+export function useDebounced<T>(value: T, ms: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(value), ms);
+    return () => clearTimeout(id);
+  }, [value, ms]);
+  return debounced;
 }

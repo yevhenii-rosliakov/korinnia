@@ -210,6 +210,28 @@ export function usePlaceSearch(treeId: string, q: string) {
   });
 }
 
+/** A real-world place from OpenStreetMap (D120), not yet saved in the tree. */
+export interface PlaceSuggestion {
+  name: string;
+  region: string | null;
+  country: string | null;
+  latitude: string;
+  longitude: string;
+  kind: string | null;
+}
+
+/** Real-world places matching `q`; editors only, so pass `enabled` = can edit. */
+export function usePlaceLookup(treeId: string, q: string, enabled = true) {
+  return useQuery({
+    queryKey: ["place-lookup", q],
+    queryFn: () =>
+      api.get<PlaceSuggestion[]>(`${base(treeId)}/places/lookup${qs({ q, limit: 6 })}`),
+    enabled: enabled && q.length >= 2,
+    staleTime: 24 * 3600_000,
+    retry: false,
+  });
+}
+
 export interface PlacePayload {
   name: string;
   country?: string | null;

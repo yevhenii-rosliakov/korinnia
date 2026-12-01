@@ -13,6 +13,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-01.3",
+    items: {
+      en: [
+        "Places: start typing a place name and real towns and villages from OpenStreetMap are suggested (Київ → Київ, Україна); pick one and it is saved with its region, country and map pin.",
+      ],
+      uk: [
+        "Місця: почніть вводити назву — з’являться справжні міста й села з OpenStreetMap (Київ → Київ, Україна); виберіть потрібне, і воно збережеться з областю, країною й позначкою на мапі.",
+      ],
+      pl: [
+        "Miejsca: zacznij wpisywać nazwę, a pojawią się prawdziwe miasta i wsie z OpenStreetMap (Київ → Київ, Україна); wybierz jedno, a zapisze się z regionem, krajem i pinezką na mapie.",
+      ],
+    },
+  },
+  {
     id: "2026-12-01.2",
     items: {
       en: [

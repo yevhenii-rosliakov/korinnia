@@ -85,7 +85,9 @@ plans/            this folder
    terms in uk/en/pl), statistics, "On this day". (D68–D73) Place pages (D116):
    `services/genealogy/place_pages.py` (index, summary on top of `facts.load_facts`, nearby by
    haversine, merge + `undo_merge` called from the trash restore), `features/places`
-   (`PlacesPage`, `PlacePage`, `PlaceLink` used wherever a place name is shown). Calendar feed
+   (`PlacesPage`, `PlacePage`, `PlaceLink` used wherever a place name is shown). Place lookup
+   (D120): `services/geocoding.py` (Photon via httpx, in-memory cache and per-user limit),
+   `GET /places/lookup`, `usePlaceLookup` + "Found on the map" in `builder/PlaceInput`. Calendar feed
    (D115): `exporters/ical.py`, `services/calendar_feeds.py`, `api/v1/calendar.py`,
    `insights/CalendarFeedDialog`. Chart views (D118): `services/genealogy/lineage.py` on the
    kinship index, `features/charts` (`lineage.ts` pedigree slots and d'Aboville outline,

@@ -537,3 +537,21 @@ A place matches the nearest city within 60 km of its coordinates (villages near 
 
 **Family branches.** To make the album easier to follow and more beautiful, every person belongs to the surname line they were born into (the main name's maiden name; else its surname when it is the birth name; else another birth name in the same script, so "Kovalenko" is not a line apart from "Коваленко"; feminine forms -ська / -ska / -ова join -ський / -ski / -ов). The eight largest lines with at least three people get a heritage colour (burgundy, forest green, navy, ochre, plum, teal, rust, slate), largest first; smaller lines stay neutral. The colour marks the photo frame (or the initials cameo, or the mid-century photo corners; a modern page, which has no frame, gets a thin line), a bookmark ribbon at the top of the story page and its name rule, and a dot before the name in the contents, which open with a legend. Older eras soften the colour towards their ink (45 % for the 19th century down to none for modern pages), so a branch is recognisable throughout while each page keeps its period look. Colour by gender was rejected as dated; by generation, because generations overlap in time; by the photo's own tones, because it says nothing.
 
+### D120. Place lookup: real-world places from OpenStreetMap while typing, through the backend
+
+Typing "Київ" only offered the tree's own places, so every new place was typed in by hand
+with its region, country and map pin. **Decision:** the place field also suggests real-world
+places from Photon (OpenStreetMap data, built for search-as-you-type; the public Nominatim server
+forbids autocomplete). The backend asks it (`GET /places/lookup?q=`, editors only, `osm_tag=place`
+so only settlements, regions and countries), never the browser, so the CSP stays `'self'` and
+only the typed name leaves the server, without who asked. Picking one creates the place with
+name, region (oblast / voivodeship, left out when the city is its own region), country and
+coordinates, in the local language as OpenStreetMap stores them (Київ, Україна; Warszawa,
+Polska), which suits an archive. Suggestions the tree already has (same name and country) are
+hidden; the tree's places come first. Answers are cached in memory for a day; each user gets
+`GEOCODER_REQUESTS_PER_MINUTE` (30) lookups per process, typing is debounced (300 ms) and starts
+at two letters. `GEOCODER_URL` points at another Photon (self-hosted) or, empty, turns the lookup
+off. If the service is down the field still works with the tree's places and "create".
+**Consequences:** the backend makes its first outbound connection (documented for
+NetworkPolicies); httpx moved from dev to runtime dependencies. Historical names still come from
+the family, not the map.

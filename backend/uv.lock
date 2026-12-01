@@ -569,6 +569,7 @@ dependencies = [
     { name = "fastapi" },
     { name = "filetype" },
     { name = "fpdf2" },
+    { name = "httpx" },
     { name = "pillow" },
     { name = "pillow-heif" },
     { name = "procrastinate" },
@@ -585,7 +586,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "httpx" },
     { name = "mypy" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -604,6 +604,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "filetype", specifier = ">=1.2.0" },
     { name = "fpdf2", specifier = ">=2.8" },
+    { name = "httpx", specifier = ">=0.28" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pillow-heif", specifier = ">=1.8.0" },
     { name = "procrastinate", specifier = ">=3.0" },
@@ -620,7 +621,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "httpx", specifier = ">=0.28" },
     { name = "mypy", specifier = ">=1.13" },
     { name = "pre-commit", specifier = ">=4.0" },
     { name = "pytest", specifier = ">=8.3" },
