@@ -1,4 +1,4 @@
-"""Words of the family book in uk / en / pl, localised partial dates, and the small subset of
+"""Words of the family album (PDF) in uk / en / pl, localised partial dates, and the small subset of
 Markdown (biographies are Markdown) that the book renders."""
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from app.core.enums import DatePrecision, Language
 
 LABELS: dict[Language, dict[str, str]] = {
     Language.uk: {
-        "book": "Родинна книга",
+        "book": "Родинний альбом",
         "contents": "Зміст",
         "born": "Народження",
         "died": "Смерть",
@@ -27,14 +27,20 @@ LABELS: dict[Language, dict[str, str]] = {
         "made_with": "Створено в Korinnia {date}",
         "print_edition": "Видання для друку",
         "view_edition": "Видання для перегляду",
-        "people": "Людей у книзі: {n}",
+        "people": "Людей в альбомі: {n}",
+        "background": "Тло: {landmark}, {city}",
+        "credits": "Види міст",
+        "branches": "Гілки родини",
+        "credits_note": (
+            "Старі світлини й листівки на тлі сторінок — суспільне надбання, з Wikimedia Commons."
+        ),
         "approx": "бл. {date}",
         "before": "до {date}",
         "after": "після {date}",
         "between": "між {from_} і {to}",
     },
     Language.en: {
-        "book": "Family book",
+        "book": "Family album",
         "contents": "Contents",
         "born": "Born",
         "died": "Died",
@@ -50,14 +56,21 @@ LABELS: dict[Language, dict[str, str]] = {
         "made_with": "Made with Korinnia on {date}",
         "print_edition": "Print edition",
         "view_edition": "Screen edition",
-        "people": "People in this book: {n}",
+        "people": "People in this album: {n}",
+        "background": "Background: {landmark}, {city}",
+        "credits": "City views",
+        "branches": "Family branches",
+        "credits_note": (
+            "The old photographs and postcards behind the pages are in the public domain, "
+            "from Wikimedia Commons."
+        ),
         "approx": "about {date}",
         "before": "before {date}",
         "after": "after {date}",
         "between": "between {from_} and {to}",
     },
     Language.pl: {
-        "book": "Księga rodzinna",
+        "book": "Album rodzinny",
         "contents": "Spis treści",
         "born": "Urodzenie",
         "died": "Śmierć",
@@ -73,7 +86,13 @@ LABELS: dict[Language, dict[str, str]] = {
         "made_with": "Utworzono w Korinnia {date}",
         "print_edition": "Wydanie do druku",
         "view_edition": "Wydanie do przeglądania",
-        "people": "Osób w księdze: {n}",
+        "people": "Osób w albumie: {n}",
+        "background": "W tle: {landmark}, {city}",
+        "credits": "Widoki miast",
+        "branches": "Gałęzie rodu",
+        "credits_note": (
+            "Dawne fotografie i pocztówki w tle stron są w domenie publicznej, z Wikimedia Commons."
+        ),
         "approx": "ok. {date}",
         "before": "przed {date}",
         "after": "po {date}",
@@ -128,6 +147,24 @@ def format_date(d: PartialDate | None, lang: Language) -> str:
             return words["between"].format(from_=point, to=end)
         case _:
             return point
+
+
+_DECADE = re.compile(r"\b(\d{3}0)s\b")
+_YEAR_WORDS = {
+    Language.uk: {"c. ": "бл. ", "before ": "до ", "after ": "після "},
+    Language.en: {},
+    Language.pl: {"c. ": "ok. ", "before ": "przed ", "after ": "po "},
+}
+_DECADES = {Language.uk: r"\1-ті", Language.en: r"\1s", Language.pl: r"lata \1."}
+
+
+def localize_year(text: str, lang: Language) -> str:
+    """A city view's year as written in the credits ("c. 1900", "before 1917", "1890s") in
+    the album's language: "бл. 1900", "przed 1917", "1890-ті"."""
+    for en, word in _YEAR_WORDS[lang].items():
+        if text.startswith(en):
+            text = word + text[len(en) :]
+    return _DECADE.sub(_DECADES[lang], text)
 
 
 def short_year(d: PartialDate | None) -> str:

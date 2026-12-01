@@ -1,4 +1,4 @@
-"""The PDF family book (D119): words and dates, eras, layout (photo on the left page, life story
+"""The PDF family album (D119): words and dates, eras, layout (photo on the left page, life story
 on the right), editions, privacy of living people, limits. PDFs are checked with poppler's
 pdfinfo / pdftotext / pdfimages (installed in the backend image for PDF thumbnails)."""
 
@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -17,8 +18,10 @@ from app import seed as seed_module
 from app.core.dates import PartialDate
 from app.core.enums import DatePrecision, Language
 from app.exporters import book as book_module
-from app.exporters.book.eras import era_for, reference_year
-from app.exporters.book.text import format_date, inline, markdown_blocks
+from app.exporters.book import branches
+from app.exporters.book import cities as cities_module
+from app.exporters.book.eras import BY_KEY, era_for, reference_year
+from app.exporters.book.text import format_date, inline, localize_year, markdown_blocks
 from app.models import AuditLog, User
 from app.storage import LocalStorage
 from tests.conftest import ApiClient
@@ -47,10 +50,12 @@ def pages(pdf: bytes, tmp_path: Path) -> list[str]:
     return _poppler("pdftotext", pdf, tmp_path, "-layout").split("\f")[:-1]
 
 
-def images(pdf: bytes, tmp_path: Path) -> list[tuple[int, int, int]]:
-    """(page, width, height) of every embedded image."""
+def images(pdf: bytes, tmp_path: Path, *, backgrounds: bool = False) -> list[tuple[int, int, int]]:
+    """(page, width, height) of every embedded photo; with `backgrounds`, only the page-sized
+    city views (A4 at 120 or 200 dpi)."""
     rows = _poppler("pdfimages", pdf, tmp_path, "-list").splitlines()[2:]
-    return [(int(r.split()[0]), int(r.split()[3]), int(r.split()[4])) for r in rows]
+    found = [(int(r.split()[0]), int(r.split()[3]), int(r.split()[4])) for r in rows]
+    return [i for i in found if (i[1] in (992, 1654)) == backgrounds]
 
 
 # --- Words, dates, Markdown, eras ---------------------------------------------------------
@@ -85,6 +90,32 @@ def test_markdown_subset() -> None:
     ]
     assert inline("a_b_c snake_case") == "a_b_c snake_case"
     assert markdown_blocks(None) == []
+
+
+def test_years_of_city_views_in_three_languages() -> None:
+    assert localize_year("c. 1890–1905", Language.uk) == "бл. 1890–1905"
+    assert localize_year("before 1917", Language.pl) == "przed 1917"
+    assert localize_year("after 1905", Language.uk) == "після 1905"
+    assert localize_year("1890s", Language.uk) == "1890-ті"
+    assert localize_year("1920s", Language.pl) == "lata 1920."
+    assert localize_year("1890s", Language.en) == "1890s"
+
+
+def test_family_branches() -> None:
+    name = branches.branch_name
+    assert name("Ковальська") == "Ковальський"
+    assert name("Kowalska") == "Kowalski"
+    assert name("Петрова") == "Петров"
+    assert name("Шевчук") == "Шевчук"
+    assert name("Коваленко") == "Коваленко"
+    assert name("") is None
+    assert name(None) is None
+    colors = branches.assign(["Коваленко"] * 5 + ["Шевчук"] * 3 + ["Ткач"] * 2 + [None])
+    assert list(colors) == ["Коваленко", "Шевчук"]  # Ткач: too few people for a colour
+    assert colors["Коваленко"] == branches.PALETTE[0]
+    burgundy = branches.PALETTE[0]
+    assert branches.for_era(burgundy, BY_KEY["modern"]) == burgundy
+    assert branches.for_era(burgundy, BY_KEY["imperial"]) != burgundy  # softened, browner
 
 
 def test_era_follows_the_middle_of_a_life() -> None:
@@ -125,13 +156,14 @@ async def test_demo_family_book_layout_and_languages(
     assert resp.headers["content-disposition"].endswith(".pdf")
     assert resp.content.startswith(b"%PDF")
     text = pages(resp.content, tmp_path)
-    assert "Family book" in text[0]
-    # 66 people: two contents pages, so they start on page 3 (the cover's back stays empty)
-    # and the colophon after them is a right-hand page.
-    assert text[1].strip() == ""
-    assert "Contents" in text[2]
-    assert "People in this book" in text[4]
-    contents = "\n".join(text[2:4])
+    assert "Family album" in text[0]
+    # Contents (with the branch legend) end so that the colophon after them is a right-hand
+    # (odd) page; the cover's back stays empty when the contents need an even number of pages.
+    toc = next(i for i, t in enumerate(text) if "Contents" in t)
+    colophon = next(i for i, t in enumerate(text) if "People in this album" in t)
+    assert (colophon + 1) % 2 == 1
+    assert toc in (1, 2)
+    contents = "\n".join(text[toc:colophon])
     assert len(re.findall(r"\s\d+\s*$", contents, re.M)) == len(seed_module.PEOPLE)
     # Every person's spread: name on a right-hand (odd) page, the page before it is left.
     halyna = next(i for i, t in enumerate(text) if t.lstrip().startswith("Галина Йосипівна"))
@@ -142,8 +174,9 @@ async def test_demo_family_book_layout_and_languages(
 
     resp = await c.get(url, params={"all": "true", "order": "name", "lang": "pl"})
     text = pages(resp.content, tmp_path)
-    assert "Księga rodzinna" in text[0]
+    assert "Album rodzinny" in text[0]
     assert "Spis treści" in "\n".join(text[1:4])
+    assert "GAŁĘZIE RODU" in "\n".join(text[1:4])
 
     # Without "all" only people with a photo or a life story (every demo person has one).
     assert (await c.get(url)).status_code == 200
@@ -175,7 +208,7 @@ async def test_photo_on_the_left_page_and_print_quality(
     view = await ctx.editor.get(f"{ctx.base}/export/book", params={"edition": "view"})
     printed = await ctx.editor.get(f"{ctx.base}/export/book", params={"edition": "print"})
     assert view.status_code == printed.status_code == 200
-    assert "-print.pdf" in printed.headers["content-disposition"]
+    assert "-album-print.pdf" in printed.headers["content-disposition"]
     text = pages(view.content, tmp_path)
     story = next(i for i, t in enumerate(text) if "Коваль у Сорочинцях" in t)
     assert (story + 1) % 2 == 1  # the story on a right-hand page …
@@ -185,6 +218,8 @@ async def test_photo_on_the_left_page_and_print_quality(
     # Screen: from the 2048 px web version at ≈150 dpi; print: the original at 300 dpi.
     assert w_view <= 1400 < w_print
     assert not any("Без Історії" in t for t in text)
+    # The era's faint background pattern is drawn see-through (an ExtGState with opacity).
+    assert b"/ca 0.07" in view.content
 
 
 async def test_living_people_and_hidden_photos(
@@ -236,3 +271,105 @@ async def test_permissions(ctx: Ctx, make_client: Any, make_user: Any) -> None:
     c = await make_client()
     await c.login("stranger@example.com")
     assert (await c.get(f"{ctx.base}/export/book")).status_code in (403, 404)
+
+
+# --- City views ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def fake_cities(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """A catalogue of two cities, one with a (generated) view."""
+    import json
+
+    from PIL import Image, ImageDraw
+
+    folder = tmp_path / "cities"
+    folder.mkdir()
+    catalogue = [
+        {"key": "kyiv", "country": "ua", "names": {"uk": "Київ", "pl": "Kijów", "en": "Kyiv"},
+         "aliases": ["Киев", "Kiev"], "regions": ["київськ"], "lat": 50.4501, "lon": 30.5234},
+        {"key": "lviv", "country": "ua", "names": {"uk": "Львів", "pl": "Lwów", "en": "Lviv"},
+         "aliases": ["Lemberg"], "lat": 49.8397, "lon": 24.0297},
+    ]  # fmt: skip
+    (folder / "cities.json").write_text(json.dumps(catalogue), "utf-8")
+    view = Image.new("L", (900, 500), 230)
+    ImageDraw.Draw(view).rectangle((300, 150, 600, 500), fill=20)
+    view.save(folder / "kyiv.jpg")
+    credits = [
+        {"key": "kyiv", "file": "kyiv.jpg", "year": "c. 1910", "artist": "Unknown",
+         "license": "Public domain", "source": "https://commons.example/File:K.jpg",
+         "landmark": {"uk": "Софійський собор", "en": "St Sophia Cathedral",
+                      "pl": "Sobór Mądrości Bożej"}},
+    ]  # fmt: skip
+    (folder / "credits-ua.json").write_text(json.dumps(credits), "utf-8")
+    monkeypatch.setattr(cities_module, "DIR", folder)
+    _clear_city_caches()
+    yield folder
+    _clear_city_caches()
+
+
+def _clear_city_caches() -> None:
+    cities_module.cities.cache_clear()
+    cities_module._by_name.cache_clear()
+    cities_module._by_region.cache_clear()
+
+
+def test_places_match_the_nearest_city_or_by_name(fake_cities: Path) -> None:
+    match = cities_module.match
+    assert [c.key for c in cities_module.cities()] == ["kyiv"]  # Lviv has no view
+    assert match(["Бровари"], 50.51, 30.79).key == "kyiv"  # type: ignore[union-attr]  # 20 km
+    assert match(["Біла Церква"], 49.80, 30.11) is None  # 79 km: too far
+    assert match(["Lwów"], 49.84, 24.03) is None
+    assert match(["м. Київ, Київська губернія"], None, None).key == "kyiv"  # type: ignore[union-attr]
+    assert match(["Невідоме", "Kiev"], None, None).key == "kyiv"  # type: ignore[union-attr]
+    assert match(["Полтава"], None, None) is None
+    # Farther than 60 km or unknown by name: the main city of the region.
+    assert match(["Біла Церква"], 49.80, 30.11, ["Київська область"]).key == "kyiv"  # type: ignore[union-attr]
+    assert match(["Село, Васильківський повіт, Київська губернія"], None, None,
+                 ["Васильківський повіт", "Київська губернія"]).key == "kyiv"  # type: ignore[union-attr]  # fmt: skip
+    assert match(["Невідоме"], None, None, ["Полтавська область"]) is None
+
+
+def test_real_catalogue_regions() -> None:
+    """Every regional centre of the shipped catalogue, longest region name first."""
+
+    def key(*texts: str) -> str | None:
+        city = cities_module.by_region(texts)
+        return city.key if city else None
+
+    assert key("Полтавська область") == "poltava"
+    assert key("Миргородський повіт", "Полтавська губернія") == "poltava"
+    assert key("województwo zachodniopomorskie") == "szczecin"
+    assert key("województwo pomorskie") == "gdansk"
+    assert key("Kujawsko-Pomorskie") == "bydgoszcz"
+    assert key("Dolnośląskie") == "wroclaw"
+    assert key("województwo śląskie") == "katowice"
+    assert key("województwo lwowskie") == "lviv"
+    assert key("Volyn Oblast") == "lutsk"
+    assert key("Автономна Республіка Крим") == "simferopol"
+    assert key("Ontario") is None
+
+
+async def test_city_view_behind_the_pages_and_credits(
+    fake_cities: Path, ctx: Ctx, tmp_path: Path
+) -> None:
+    kyiv = await ctx.place("Київ", latitude=50.45, longitude=30.52)
+    village = await ctx.place("Сорочинці", latitude=50.02, longitude=33.94)
+    await ctx.person("Ганна", birth={"date": {"year": 1901}, "place_id": kyiv["id"]},
+                     death={"date": {"year": 1970}}, biography="Киянка.")  # fmt: skip
+    await ctx.person("Петро", birth={"date": {"year": 1899}, "place_id": village["id"]},
+                     biography="Із села.")  # fmt: skip
+    resp = await ctx.editor.get(f"{ctx.base}/export/book", params={"lang": "uk"})
+    assert resp.status_code == 200, resp.text
+    text = pages(resp.content, tmp_path)
+    hanna = next(i for i, t in enumerate(text) if "Киянка." in t)
+    petro = next(i for i, t in enumerate(text) if "Із села." in t)
+    caption = "Тло: Софійський собор, Київ, бл. 1910"
+    assert caption in text[hanna]
+    assert caption in text[hanna - 1]  # the photo (here: initials) page too
+    assert caption not in text[petro]  # no city within 60 km: the era's pattern
+    assert "Види міст" in text[-1]
+    assert "https://commons.example/File:K.jpg" in text[-1]
+    # One page-sized background image, embedded once for both pages (screen: 120 dpi).
+    backgrounds = images(resp.content, tmp_path, backgrounds=True)
+    assert [p for p, _, _ in backgrounds] == [hanna, hanna + 1]

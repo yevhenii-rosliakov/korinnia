@@ -1223,9 +1223,9 @@
     "download": "Download .ged"
   },
   "familyBook": {
-    "button": "Book",
-    "title": "Family book (PDF)",
-    "intro": "A book with a spread for every person: the main photo on the left page, their life story on the right. Each spread is styled after the years the person lived — from 19th‑century cabinet cards to a modern page.",
+    "button": "Album",
+    "title": "Family album as PDF",
+    "intro": "An album with a spread for every person: the main photo on the left page, their life story on the right. Each spread is styled after the years the person lived, and behind the pages a vintage view of the city where they were born and lived shows through, almost transparent.",
     "edition": "Edition",
     "view": "For reading on screen",
     "viewHint": "Lighter file (photos at about 150 dpi); opens as two-page spreads.",
@@ -1236,10 +1236,10 @@
     "byName": "By surname",
     "everyone": "Include people with no photo and no life story",
     "hideLiving": "Leave out living people",
-    "working": "Making the book… This can take a minute for a big tree.",
+    "working": "Making the album… This can take a minute for a big tree.",
     "download": "Make PDF",
-    "empty": "Nobody to put in the book yet: add a photo or a life story to someone, or include everyone.",
-    "tooLarge": "Too many photos for one book ({{photos}}, at most {{max}} in this edition). Try the screen edition or leave out living people."
+    "empty": "Nobody to put in the album yet: add a photo or a life story to someone, or include everyone.",
+    "tooLarge": "Too many photos for one album ({{photos}}, at most {{max}} in this edition). Try the screen edition or leave out living people."
   },
   "shareLinks": {
     "title": "Anyone with the link can view",

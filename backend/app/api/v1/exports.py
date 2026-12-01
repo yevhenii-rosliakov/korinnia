@@ -91,8 +91,9 @@ async def export_book(
         bool, Query(alias="all", description="False: only people with a photo or a life story")
     ] = False,
 ) -> Response:
-    """The family book as a PDF: a cover and contents, then a spread per person (main photo
-    on the left page, life story on the right) in the style of the person's era (D119).
+    """The family album as a PDF: a cover and contents, then a spread per person (main photo
+    on the left page, life story on the right) in the style of the person's era, over a faint
+    view of the city where they were born / lived (D119).
     Readers who see only the basics of living people get no pages about them."""
     tree = access.tree
     language = lang or (actor.user.preferred_language if actor.user else Language.uk)
@@ -118,12 +119,12 @@ async def export_book(
         after={"format": "book", "edition": edition.value, "people": count},
     )
     await session.commit()
-    suffix = "-print.pdf" if edition == Edition.print else ".pdf"
+    suffix = "-album-print.pdf" if edition == Edition.print else "-album.pdf"
     return Response(
         content=pdf,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": _attachment(_file_name(tree.name, suffix), "family-book.pdf"),
+            "Content-Disposition": _attachment(_file_name(tree.name, suffix), "family-album.pdf"),
             "Cache-Control": "no-store",
         },
     )

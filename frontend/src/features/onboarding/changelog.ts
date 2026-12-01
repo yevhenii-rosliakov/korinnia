@@ -16,13 +16,13 @@ export const CHANGELOG: ChangelogEntry[] = [
     id: "2026-12-01",
     items: {
       en: [
-        "Family book: “Book” in the tree’s Download box makes a PDF with a spread for every person — the main photo on the left, their life story on the right — each styled after the years they lived. Choose an edition for reading on screen or a 300 dpi one for printing.",
+        "Family album as PDF: “Album” in the tree’s Download box makes a PDF with a spread for every person — the main photo on the left, their life story on the right — each styled after the years they lived, over an almost transparent old view of the city where they were born and lived (about 50 cities of Ukraine and Poland); each big family line has its own colour. Choose an edition for reading on screen or a 300 dpi one for printing.",
       ],
       uk: [
-        "Родинна книга: «Книга» в полі «Завантажити» на дереві створює PDF із розворотом для кожної людини — головне фото ліворуч, історія життя праворуч, — і кожен оформлено в стилі років, коли людина жила. Можна вибрати видання для перегляду на екрані або для друку (300 dpi).",
+        "Родинний альбом у PDF: «Альбом» у полі «Завантажити» на дереві створює PDF із розворотом для кожної людини — головне фото ліворуч, історія життя праворуч, — оформленим у стилі років, коли людина жила, а крізь сторінки ледь проступає старовинний вигляд міста, де вона народилася й жила (близько 50 міст України й Польщі); кожна велика гілка родини має свій колір. Можна вибрати видання для перегляду на екрані або для друку (300 dpi).",
       ],
       pl: [
-        "Księga rodzinna: „Księga” w polu „Pobierz” na drzewie tworzy PDF z rozkładówką dla każdej osoby — główne zdjęcie po lewej, historia życia po prawej — w stylu lat, w których żyła. Do wyboru wydanie do czytania na ekranie albo do druku (300 dpi).",
+        "Album rodzinny w PDF: „Album” w polu „Pobierz” na drzewie tworzy PDF z rozkładówką dla każdej osoby — główne zdjęcie po lewej, historia życia po prawej — w stylu lat, w których żyła, a spod stron delikatnie prześwituje dawny widok miasta, w którym się urodziła i mieszkała (ok. 50 miast Ukrainy i Polski); każda duża gałąź rodu ma swój kolor. Do wyboru wydanie do czytania na ekranie albo do druku (300 dpi).",
       ],
     },
   },

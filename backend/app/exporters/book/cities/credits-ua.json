@@ -1,0 +1,379 @@
+[
+  {
+    "key": "kyiv",
+    "file": "kyiv.jpg",
+    "landmark": {
+      "uk": "Софійський собор",
+      "en": "St Sophia Cathedral",
+      "pl": "Sobór Mądrości Bożej"
+    },
+    "year": "1890s",
+    "artist": "Photochrom Print Collection",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Sophia_Cathedral,_Kiev,_Russia,_(i.e.,_Ukraine)-LCCN2001697426.jpg"
+  },
+  {
+    "key": "kharkiv",
+    "file": "kharkiv.jpg",
+    "landmark": {
+      "uk": "Успенський собор і річка Лопань",
+      "en": "Dormition Cathedral and the Lopan River",
+      "pl": "Sobór Zaśnięcia Matki Bożej i rzeka Łopań"
+    },
+    "year": "c. 1890–1905",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charkow.jpg"
+  },
+  {
+    "key": "odesa",
+    "file": "odesa.jpg",
+    "landmark": {
+      "uk": "Одеський театр опери та балету",
+      "en": "Odesa Opera and Ballet Theatre",
+      "pl": "Teatr Opery i Baletu w Odessie"
+    },
+    "year": "1890s",
+    "artist": "Photochrom Print Collection",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Theatre,_Odessa,_Russia,_(i.e.,_Ukraine)-LCCN2001697473.jpg"
+  },
+  {
+    "key": "dnipro",
+    "file": "dnipro.jpg",
+    "landmark": {
+      "uk": "Потьомкінський палац",
+      "en": "Potemkin Palace",
+      "pl": "Pałac Potiomkina"
+    },
+    "year": "1908",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Екатеринослав._Потёмкинский_дворец._Почтовая_открытка.jpg"
+  },
+  {
+    "key": "donetsk",
+    "file": "donetsk.jpg",
+    "landmark": {
+      "uk": "Перша лінія, Юзівка",
+      "en": "First Line Street, Yuzivka",
+      "pl": "Pierwsza Linia w Juzówce"
+    },
+    "year": "before 1917",
+    "artist": "издательство Якова Переха",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Юзовка._Первая_линия.jpg"
+  },
+  {
+    "key": "zaporizhzhia",
+    "file": "zaporizhzhia.jpg",
+    "landmark": {
+      "uk": "Залізнична станція Олександрівськ",
+      "en": "Aleksandrovsk railway station",
+      "pl": "Dworzec kolejowy w Aleksandrowsku"
+    },
+    "year": "1916",
+    "artist": "Издание Контрагентства А. С. Суворина и Ко.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Александровск._Общий_вид_на_станцию_Екатерининской_железной_дороги.jpg"
+  },
+  {
+    "key": "lviv",
+    "file": "lviv.jpg",
+    "landmark": {
+      "uk": "Львівський оперний театр",
+      "en": "Lviv Opera House",
+      "pl": "Teatr Wielki we Lwowie"
+    },
+    "year": "1917",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Theater_Lemberg.jpg"
+  },
+  {
+    "key": "kryvyi_rih",
+    "file": "kryvyi_rih.jpg",
+    "landmark": {
+      "uk": "Головна вулиця на початку XX століття",
+      "en": "Main street in the early 20th century",
+      "pl": "Główna ulica na początku XX wieku"
+    },
+    "year": null,
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_main_street_in_Kryvyi_Rih_in_the_early_20th_century_2.jpg"
+  },
+  {
+    "key": "mykolaiv",
+    "file": "mykolaiv.jpg",
+    "landmark": {
+      "uk": "Будівля міської думи",
+      "en": "City Duma building",
+      "pl": "Gmach Dumy Miejskiej"
+    },
+    "year": "c. 1900",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Duma_building,_Nikolaev,_c._1900.jpg"
+  },
+  {
+    "key": "mariupol",
+    "file": "mariupol.jpg",
+    "landmark": {
+      "uk": "Церква Різдва Богородиці",
+      "en": "Church of the Nativity of the Theotokos",
+      "pl": "Cerkiew Narodzenia Matki Bożej"
+    },
+    "year": "c. 1900",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Мариуполь,_Храм_Різдва_Богородиці_(2).png"
+  },
+  {
+    "key": "luhansk",
+    "file": "luhansk.jpg",
+    "landmark": {
+      "uk": "Загальний вигляд міста",
+      "en": "General view of the town",
+      "pl": "Widok ogólny miasta"
+    },
+    "year": "before 1917",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Луганск._Общий_вид.jpg"
+  },
+  {
+    "key": "vinnytsia",
+    "file": "vinnytsia.jpg",
+    "landmark": {
+      "uk": "Мури (колишній єзуїтський монастир)",
+      "en": "The Walls (former Jesuit monastery)",
+      "pl": "Mury (dawny klasztor jezuitów)"
+    },
+    "year": "1910–1930",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Winnica_-_ruiny_murow_pojezuickich_1910-1930_(83837046).jpg"
+  },
+  {
+    "key": "poltava",
+    "file": "poltava.jpg",
+    "landmark": {
+      "uk": "Хрестовоздвиженський монастир",
+      "en": "Exaltation of the Holy Cross Monastery",
+      "pl": "Monaster Podwyższenia Krzyża Świętego"
+    },
+    "year": "1900",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Полтава._Хрестовоздвиженський_монастир,_1900.jpg"
+  },
+  {
+    "key": "chernihiv",
+    "file": "chernihiv.jpg",
+    "landmark": {
+      "uk": "Червона площа",
+      "en": "Red Square",
+      "pl": "Plac Czerwony"
+    },
+    "year": "1912",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Чернигов._Красная_площадь._Почтовая_открытка.jpg"
+  },
+  {
+    "key": "cherkasy",
+    "file": "cherkasy.jpg",
+    "landmark": {
+      "uk": "Вулиця Хрещатик",
+      "en": "Khreshchatyk Street",
+      "pl": "Ulica Kreszczatyk"
+    },
+    "year": "1912",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Черкассы._Крещатик._Почтовая_открытка.jpg"
+  },
+  {
+    "key": "zhytomyr",
+    "file": "zhytomyr.jpg",
+    "landmark": {
+      "uk": "Панорама Житомира",
+      "en": "Panorama of Zhytomyr",
+      "pl": "Panorama Żytomierza"
+    },
+    "year": "1860",
+    "artist": "Tygodnik Ilustrowany",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Żytomierza_1860.jpg"
+  },
+  {
+    "key": "sumy",
+    "file": "sumy.jpg",
+    "landmark": {
+      "uk": "Залізничний вокзал",
+      "en": "Railway station",
+      "pl": "Dworzec kolejowy"
+    },
+    "year": "1910",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Сумы._Станция_железной_дороги._Почтовая_открытка.jpg"
+  },
+  {
+    "key": "khmelnytskyi",
+    "file": "khmelnytskyi.jpg",
+    "landmark": {
+      "uk": "Олександрівська вулиця, Проскурів",
+      "en": "Aleksandrovska Street, Proskuriv",
+      "pl": "Ulica Aleksandrowska w Płoskirowie"
+    },
+    "year": "1910",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Płoskirów_-_Proskuriv._Ul.Aleksandrowska,_sklep_Weissberga.jpg"
+  },
+  {
+    "key": "chernivtsi",
+    "file": "chernivtsi.jpg",
+    "landmark": {
+      "uk": "Резиденція буковинських митрополитів",
+      "en": "Residence of Bukovinian Metropolitans",
+      "pl": "Rezydencja Metropolitów Bukowińskich"
+    },
+    "year": "1917",
+    "artist": "K.u.k. Kriegspressequartier, Lichtbildstelle - Wien",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fürsterzbischof_Residenz,_Czernowitz_(BildID_15657677).jpg"
+  },
+  {
+    "key": "rivne",
+    "file": "rivne.jpg",
+    "landmark": {
+      "uk": "Палац Любомирських",
+      "en": "Lubomirski Palace",
+      "pl": "Pałac Lubomirskich"
+    },
+    "year": "c. 1920",
+    "artist": "Napoleon Orda",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lubomirski_Palace,_Rivne_(5817172).jpg"
+  },
+  {
+    "key": "ivano_frankivsk",
+    "file": "ivano_frankivsk.jpg",
+    "landmark": {
+      "uk": "Ратуша",
+      "en": "Town Hall",
+      "pl": "Ratusz"
+    },
+    "year": "1907",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stanisławów_-_Stanislau._Ratusz_od_ul._Halickiej.jpg"
+  },
+  {
+    "key": "ternopil",
+    "file": "ternopil.jpg",
+    "landmark": {
+      "uk": "Старий ринок",
+      "en": "Old Market Square",
+      "pl": "Stary Rynek"
+    },
+    "year": "c. 1900–1910",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Старий_Ринок_Тернопіль_(північно-східна_сторона).jpg"
+  },
+  {
+    "key": "lutsk",
+    "file": "lutsk.jpg",
+    "landmark": {
+      "uk": "Велика синагога",
+      "en": "Great Synagogue",
+      "pl": "Wielka Synagoga"
+    },
+    "year": "1916",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Luck_(Lutsk)_Great_Synagogue_-postcard_from_1916.jpg"
+  },
+  {
+    "key": "uzhhorod",
+    "file": "uzhhorod.jpg",
+    "landmark": {
+      "uk": "Велика синагога (нині філармонія)",
+      "en": "Great Synagogue (now the Philharmonic)",
+      "pl": "Wielka Synagoga (obecnie filharmonia)"
+    },
+    "year": "1908",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ungvar,_Great_synagogue_(04).jpg"
+  },
+  {
+    "key": "kropyvnytskyi",
+    "file": "kropyvnytskyi.jpg",
+    "landmark": {
+      "uk": "Велика синагога",
+      "en": "Great Synagogue",
+      "pl": "Wielka Synagoga"
+    },
+    "year": "1906",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Yelisavetgrad_(Kropyvnytskyi)_Great_Synagogue.jpg"
+  },
+  {
+    "key": "kherson",
+    "file": "kherson.jpg",
+    "landmark": {
+      "uk": "Хабадська синагога",
+      "en": "Chabad Synagogue",
+      "pl": "Synagoga Chabad"
+    },
+    "year": "1913",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Херсон._Синагога_Хабад._Почтовая_открытка.jpg"
+  },
+  {
+    "key": "simferopol",
+    "file": "simferopol.jpg",
+    "landmark": {
+      "uk": "Мечеть Кебір-Джамі",
+      "en": "Kebir Jami Mosque",
+      "pl": "Meczet Kebir-Dżami"
+    },
+    "year": "1916",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Мечеть_Кебир-Джами._Симферополь.jpg"
+  },
+  {
+    "key": "sevastopol",
+    "file": "sevastopol.jpg",
+    "landmark": {
+      "uk": "Севастопольська бухта",
+      "en": "Sevastopol Bay",
+      "pl": "Zatoka Sewastopolska"
+    },
+    "year": "1890s",
+    "artist": "Photochrom Print Collection",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_gulf,_Sebastopol,_Russia,_(i.e.,_Ukraine)-LCCN2001697509.jpg"
+  },
+  {
+    "key": "kamianets",
+    "file": "kamianets.jpg",
+    "landmark": {
+      "uk": "Кам'янець-Подільська фортеця",
+      "en": "Kamianets-Podilskyi Castle",
+      "pl": "Zamek w Kamieńcu Podolskim"
+    },
+    "year": "before 1915",
+    "artist": "Aleksander Prusiewicz",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kamieniec_Podolski_-_szkic_historyczny_1915_(88932694).jpg"
+  }
+]

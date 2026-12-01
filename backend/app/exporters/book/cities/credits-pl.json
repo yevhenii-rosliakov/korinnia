@@ -1,0 +1,275 @@
+[
+  {
+    "key": "warszawa",
+    "file": "warszawa.jpg",
+    "landmark": {
+      "uk": "Ринкова площа Старого міста",
+      "en": "Old Town Market Square",
+      "pl": "Rynek Starego Miasta"
+    },
+    "year": "before 1939",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Warszawa,_Rynek_Starego_Miasta._ante_1939_(16485564).jpg"
+  },
+  {
+    "key": "krakow",
+    "file": "krakow.jpg",
+    "landmark": {
+      "uk": "Маріацький костел і Сукенниці",
+      "en": "St Mary's Basilica and the Cloth Hall",
+      "pl": "Kościół Mariacki i Sukiennice"
+    },
+    "year": "1910",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Krakow_-_Kosciol_Maryacki_i_Sukiennice._1910_(69699690).jpg"
+  },
+  {
+    "key": "lodz",
+    "file": "lodz.jpg",
+    "landmark": {
+      "uk": "Площа Свободи",
+      "en": "Liberty Square",
+      "pl": "Plac Wolności"
+    },
+    "year": "1930",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lodz_-_Plac_Wolnosci._1930_(71001458).jpg"
+  },
+  {
+    "key": "wroclaw",
+    "file": "wroclaw.jpg",
+    "landmark": {
+      "uk": "Ратуша на Ринку",
+      "en": "Old Town Hall on the Market Square",
+      "pl": "Ratusz na Rynku"
+    },
+    "year": "c. 1890–1900",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Breslau_um_1900.jpg"
+  },
+  {
+    "key": "poznan",
+    "file": "poznan.jpg",
+    "landmark": {
+      "uk": "Ратуша на Старому Ринку",
+      "en": "Town Hall on the Old Market Square",
+      "pl": "Ratusz na Starym Rynku"
+    },
+    "year": "1915",
+    "artist": "Geschäftshaus Michaelis & Kantorowicz, Posen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Posen,_Posen_-_Alter_Markt_mit_Rathaus_(Zeno_Ansichtskarten).jpg"
+  },
+  {
+    "key": "gdansk",
+    "file": "gdansk.jpg",
+    "landmark": {
+      "uk": "Довгий Ринок і Ратуша",
+      "en": "Long Market and the Main Town Hall",
+      "pl": "Długi Targ i Ratusz Głównego Miasta"
+    },
+    "year": "1911",
+    "artist": "Knackstedt & Näther, Hamburg",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Danzig,_Westpreu%C3%9Fen_-_Marktplatz,_Rathaus_und_Langgasse_(Zeno_Ansichtskarten).jpg"
+  },
+  {
+    "key": "szczecin",
+    "file": "szczecin.jpg",
+    "landmark": {
+      "uk": "Вали Хробрего",
+      "en": "Chrobry Embankment",
+      "pl": "Wały Chrobrego"
+    },
+    "year": "1949",
+    "artist": "Jan Bułhak",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Szczecin,_Waly_Chrobrego_1949_(66046313).jpg"
+  },
+  {
+    "key": "bydgoszcz",
+    "file": "bydgoszcz.jpg",
+    "landmark": {
+      "uk": "Старий Ринок і Єзуїтський костел",
+      "en": "Old Market Square and the Jesuit Church",
+      "pl": "Stary Rynek i kościół jezuitów"
+    },
+    "year": "after 1905",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bydgoszcz_-_Stary_Rynek._post_1905_(68749086).jpg"
+  },
+  {
+    "key": "lublin",
+    "file": "lublin.jpg",
+    "landmark": {
+      "uk": "Краківська брама",
+      "en": "Kraków Gate",
+      "pl": "Brama Krakowska"
+    },
+    "year": "1918",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lublin_-_Brama_Krakowska._1918_(72269824).jpg"
+  },
+  {
+    "key": "bialystok",
+    "file": "bialystok.jpg",
+    "landmark": {
+      "uk": "Свято-Миколаївський собор",
+      "en": "St Nicholas Orthodox Cathedral",
+      "pl": "Sobór św. Mikołaja"
+    },
+    "year": "1915–1918",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bie%C5%82astok,_Sabornaja._%D0%91%D0%B5%D0%BB%D0%B0%D1%81%D1%82%D0%BE%D0%BA,_%D0%A1%D0%B0%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_(1915-18).jpg"
+  },
+  {
+    "key": "katowice",
+    "file": "katowice.jpg",
+    "landmark": {
+      "uk": "Будинок Сілезького сейму",
+      "en": "Silesian Parliament Building",
+      "pl": "Gmach Sejmu Śląskiego"
+    },
+    "year": "before 1939",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Katowice_-_Sejm_Slaski._przed_1939_(69616436).jpg"
+  },
+  {
+    "key": "gdynia",
+    "file": "gdynia.jpg",
+    "landmark": {
+      "uk": "Залізничний вокзал",
+      "en": "Railway Station",
+      "pl": "Dworzec kolejowy"
+    },
+    "year": "1926–1931",
+    "artist": "Roman Morawski",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Gdynia_-_dworzec_1926-1931_(69628567).jpg"
+  },
+  {
+    "key": "czestochowa",
+    "file": "czestochowa.jpg",
+    "landmark": {
+      "uk": "Монастир Ясна Гура",
+      "en": "Jasna Góra Monastery",
+      "pl": "Klasztor na Jasnej Górze"
+    },
+    "year": "1920s",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Czestochowa_-_ogolny_widok_klasztoru_na_Jasnej_Gorze_1920-1929_(70242050).jpg"
+  },
+  {
+    "key": "torun",
+    "file": "torun.jpg",
+    "landmark": {
+      "uk": "Старе Місто з боку Вісли",
+      "en": "Old Town from the Vistula",
+      "pl": "Stare Miasto od strony Wisły"
+    },
+    "year": "1905–1920",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Thorn_-_Altstadt._1905-1920_(73600930).jpg"
+  },
+  {
+    "key": "rzeszow",
+    "file": "rzeszow.jpg",
+    "landmark": {
+      "uk": "Ринкова площа і Ратуша",
+      "en": "Market Square and Town Hall",
+      "pl": "Rynek i ratusz"
+    },
+    "year": "1918",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rzeszow._Rynek_glowny_-_Hauptring._1918_(70882715)_(cropped).jpg"
+  },
+  {
+    "key": "przemysl",
+    "file": "przemysl.jpg",
+    "landmark": {
+      "uk": "Панорама міста",
+      "en": "Panorama of the town",
+      "pl": "Panorama miasta"
+    },
+    "year": "1912",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Przemysl_-_ogolny_widok_Przemysla_1912_(71544289)_(cropped).jpg"
+  },
+  {
+    "key": "kielce",
+    "file": "kielce.jpg",
+    "landmark": {
+      "uk": "Катедральний собор",
+      "en": "Kielce Cathedral",
+      "pl": "Bazylika katedralna"
+    },
+    "year": "before 1914",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kielce_-_Katedra_przed_1914_(69714282).jpg"
+  },
+  {
+    "key": "olsztyn",
+    "file": "olsztyn.jpg",
+    "landmark": {
+      "uk": "Замок Вармійської капітули",
+      "en": "Castle of the Warmian Chapter",
+      "pl": "Zamek Kapituły Warmińskiej"
+    },
+    "year": "1930s",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Burg_Allenstein.jpg"
+  },
+  {
+    "key": "opole",
+    "file": "opole.jpg",
+    "landmark": {
+      "uk": "Ринкова площа",
+      "en": "Market Square",
+      "pl": "Rynek"
+    },
+    "year": "1904",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Oppeln_ring_1904.jpg"
+  },
+  {
+    "key": "zamosc",
+    "file": "zamosc.jpg",
+    "landmark": {
+      "uk": "Аркадні будинки Старого міста",
+      "en": "Arcaded houses of the Old Town",
+      "pl": "Kamienice podcieniowe Starego Miasta"
+    },
+    "year": "1934",
+    "artist": "Jan Bułhak",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Zamosc,_Rynek_1934_(49039025).jpg"
+  },
+  {
+    "key": "chelm",
+    "file": "chelm.jpg",
+    "landmark": {
+      "uk": "Базиліка Різдва Пресвятої Діви Марії",
+      "en": "Basilica of the Nativity of the Virgin Mary",
+      "pl": "Bazylika Narodzenia NMP"
+    },
+    "year": "1914–1923",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chelm_-_kosciol_Katedralny._1914-1923_(71056110).jpg"
+  }
+]

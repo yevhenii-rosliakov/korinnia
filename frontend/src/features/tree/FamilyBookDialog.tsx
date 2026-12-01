@@ -2,28 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Alert, Button, Checkbox, Dialog, Field, Select } from "@/components/ui";
-import { qs, refreshSession } from "@/lib/api";
+import { refreshSession } from "@/lib/api";
 
-type Edition = "view" | "print";
-type Order = "birth" | "name";
-
-export interface BookOptions {
-  edition: Edition;
-  order: Order;
-  everyone: boolean;
-  hideLiving: boolean;
-  lang: string;
-}
-
-export function bookUrl(treeId: string, o: BookOptions): string {
-  return `/api/v1/trees/${treeId}/export/book${qs({
-    edition: o.edition,
-    order: o.order === "birth" ? undefined : o.order,
-    all: o.everyone || undefined,
-    living: o.hideLiving ? false : undefined,
-    lang: o.lang,
-  })}`;
-}
+import { bookUrl, type Edition, type Order } from "./familyBook";
 
 /** The server's file name from Content-Disposition (RFC 5987 first). */
 function fileName(header: string | null, fallback: string): string {
@@ -33,8 +14,8 @@ function fileName(header: string | null, fallback: string): string {
 }
 
 /**
- * The family book as a PDF: a spread per person (main photo on the left page, life story on
- * the right), styled after the years they lived. Two editions: a light one for reading on a
+ * The family album as a PDF: a spread per person (main photo on the left page, life story on
+ * the right), styled after the years they lived, over a faint view of their city. Two editions: a light one for reading on a
  * screen and a 300 dpi one for printing.
  */
 export function FamilyBookDialog({ treeId, onClose }: { treeId: string; onClose: () => void }) {
@@ -77,7 +58,7 @@ export function FamilyBookDialog({ treeId, onClose }: { treeId: string; onClose:
       const href = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = href;
-      a.download = fileName(resp.headers.get("content-disposition"), "family-book.pdf");
+      a.download = fileName(resp.headers.get("content-disposition"), "family-album.pdf");
       document.body.append(a);
       a.click();
       a.remove();

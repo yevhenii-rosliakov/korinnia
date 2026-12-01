@@ -1,5 +1,6 @@
 """Page styles of the family book, one per period of history: a person's pages are dressed in
-the style of the years they lived (D119). Everything is drawn as vectors (no image assets), so
+the style of the years they lived (D119): a faint, see-through pattern of the era over the whole
+page, a border ornament and a photo frame. Everything is drawn as vectors (no image assets), so
 it is sharp at any print size.
 
 The era is chosen by the middle of the person's life: (birth + death) / 2, or birth + 30 when
@@ -33,6 +34,90 @@ class Era:
     # Frame around the main photo: frame(pdf, x, y, w, h, over) is called before the photo
     # is placed (over=False) and after it (over=True, e.g. photo corners on top of the print).
     frame: Callable[[FPDF, float, float, float, float, bool], None]
+    # Faint background motif over the whole page: pattern(pdf, page_w, page_h), drawn at
+    # PATTERN_OPACITY in the accent colour under everything else. None: plain paper.
+    pattern: Callable[[FPDF, float, float], None] | None = None
+    # Colour of the photo frame when the person's branch has none (default: the accent).
+    frame_color: RGB | None = None
+
+
+PATTERN_OPACITY = 0.07
+
+
+def _staggered(w: float, h: float, step: float) -> list[tuple[float, float]]:
+    """Centres of a half-drop grid covering the page (every other row shifted half a step)."""
+    points = []
+    row = 0
+    y = step / 2
+    while y < h + step / 2:
+        x = step / 2 if row % 2 == 0 else step
+        while x < w + step / 2:
+            points.append((x, y))
+            x += step
+        y += step * 0.866
+        row += 1
+    return points
+
+
+# --- Background patterns ------------------------------------------------------------------
+
+
+def _damask(pdf: FPDF, w: float, h: float) -> None:
+    """19th century: four-petal rosettes, like a damask wallpaper."""
+    for cx, cy in _staggered(w, h, 17):
+        for dx, dy, ew, eh in ((0, -2.6, 1.8, 3.4), (0, 2.6, 1.8, 3.4), (-2.6, 0, 3.4, 1.8),
+                               (2.6, 0, 3.4, 1.8)):  # fmt: skip
+            pdf.ellipse(cx + dx - ew / 2, cy + dy - eh / 2, ew, eh, style="F")
+        pdf.circle(x=cx, y=cy, radius=0.8, style="F")
+
+
+def _lilies(pdf: FPDF, w: float, h: float) -> None:
+    """1880–1917: lily sprigs on whiplash stems."""
+    pdf.set_line_width(0.35)
+    for cx, cy in _staggered(w, h, 22):
+        pdf.bezier([(cx - 4, cy + 6), (cx - 6, cy + 1), (cx + 3, cy + 2), (cx, cy - 4)])
+        pdf.ellipse(cx - 1, cy - 7, 2, 3.6, style="F")
+        pdf.ellipse(cx - 4.2, cy + 0.6, 3, 1.4, style="F")
+
+
+def _fans(pdf: FPDF, w: float, h: float) -> None:
+    """1918–1945: overlapping fan scales with concentric rings."""
+    pdf.set_line_width(0.3)
+    step = 14.0
+    row = 0
+    y = 0.0
+    while y < h + step:
+        x = 0.0 if row % 2 == 0 else step / 2
+        while x < w + step:
+            for r in (step / 2, step / 2 - 2, step / 2 - 4):
+                pdf.arc(x - r, y - r, 2 * r, 180, 360, style="D")
+            x += step
+        y += step / 2
+        row += 1
+
+
+def _atomic(pdf: FPDF, w: float, h: float) -> None:
+    """1946–1990: mid-century atomic stars and small circles."""
+    pdf.set_line_width(0.3)
+    for i, (cx, cy) in enumerate(_staggered(w, h, 20)):
+        if i % 2:
+            pdf.circle(x=cx, y=cy, radius=1.6, style="D")
+            continue
+        for dx, dy in ((3, 0), (0, 3), (2.1, 2.1), (2.1, -2.1)):
+            pdf.line(cx - dx, cy - dy, cx + dx, cy + dy)
+        pdf.circle(x=cx, y=cy, radius=0.7, style="F")
+
+
+def _dots(pdf: FPDF, w: float, h: float) -> None:
+    """1991–today: a fine dot grid."""
+    step = 7.0
+    y = step / 2
+    while y < h:
+        x = step / 2
+        while x < w:
+            pdf.circle(x=x, y=y, radius=0.35, style="F")
+            x += step
+        y += step
 
 
 # --- Ornaments ----------------------------------------------------------------------------
@@ -175,11 +260,11 @@ def _frame_corners(pdf: FPDF, x: float, y: float, w: float, h: float, over: bool
     c = 11.0
     ox, oy = x - b - 1, y - b - 1
     ow, oh = w + 2 * b + 2, h + 2 * b + 2
-    with pdf.local_context(fill_color=(40, 38, 36)):
-        pdf.polygon([(ox, oy), (ox + c, oy), (ox, oy + c)], style="F")
-        pdf.polygon([(ox + ow, oy), (ox + ow - c, oy), (ox + ow, oy + c)], style="F")
-        pdf.polygon([(ox, oy + oh), (ox + c, oy + oh), (ox, oy + oh - c)], style="F")
-        pdf.polygon([(ox + ow, oy + oh), (ox + ow - c, oy + oh), (ox + ow, oy + oh - c)], style="F")
+    # In the current fill colour: black, or the person's branch colour.
+    pdf.polygon([(ox, oy), (ox + c, oy), (ox, oy + c)], style="F")
+    pdf.polygon([(ox + ow, oy), (ox + ow - c, oy), (ox + ow, oy + c)], style="F")
+    pdf.polygon([(ox, oy + oh), (ox + c, oy + oh), (ox, oy + oh - c)], style="F")
+    pdf.polygon([(ox + ow, oy + oh), (ox + ow - c, oy + oh), (ox + ow, oy + oh - c)], style="F")
 
 
 def _frame_none(pdf: FPDF, x: float, y: float, w: float, h: float, over: bool) -> None:
@@ -189,23 +274,23 @@ def _frame_none(pdf: FPDF, x: float, y: float, w: float, h: float, over: bool) -
 ERAS: tuple[Era, ...] = (
     Era(
         "imperial", 1879, (243, 234, 214), (66, 47, 32), (128, 86, 46), (122, 101, 80),
-        "serif", "serif", _double_rule, _frame_cabinet,
+        "serif", "serif", _double_rule, _frame_cabinet, _damask,
     ),
     Era(
         "nouveau", 1917, (245, 240, 224), (52, 58, 40), (116, 112, 58), (110, 108, 84),
-        "serif", "serif", _nouveau, _frame_line,
+        "serif", "serif", _nouveau, _frame_line, _lilies,
     ),
     Era(
         "deco", 1945, (247, 244, 236), (28, 28, 32), (168, 132, 56), (100, 96, 90),
-        "sans-condensed", "serif", _deco, _frame_deco,
+        "sans-condensed", "serif", _deco, _frame_deco, _fans,
     ),
     Era(
         "album", 1990, (234, 232, 220), (50, 46, 42), (160, 62, 48), (112, 104, 96),
-        "serif", "serif", _album, _frame_corners,
+        "serif", "serif", _album, _frame_corners, _atomic, (40, 38, 36),
     ),
     Era(
         "modern", None, (253, 253, 251), (33, 37, 41), (47, 111, 94), (110, 116, 120),
-        "sans", "sans", _modern, _frame_none,
+        "sans", "sans", _modern, _frame_none, _dots,
     ),
 )  # fmt: skip
 TIMELESS = Era(
@@ -229,3 +314,8 @@ def era_for(year: int | None) -> Era:
     if year is None:
         return TIMELESS
     return next(e for e in ERAS if e.until is None or year <= e.until)
+
+
+# A modern page has no photo frame; a person with a branch colour gets this thin line instead.
+FRAME_LINE = _frame_line
+NO_FRAME = _frame_none

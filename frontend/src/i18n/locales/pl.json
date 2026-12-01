@@ -1287,9 +1287,9 @@
     "download": "Pobierz .ged"
   },
   "familyBook": {
-    "button": "Księga",
-    "title": "Księga rodzinna (PDF)",
-    "intro": "Księga, w której każda osoba ma swoją rozkładówkę: główne zdjęcie na lewej stronie, historia życia na prawej. Każda rozkładówka nawiązuje stylem do lat, w których ta osoba żyła — od XIX-wiecznych fotografii gabinetowych po nowoczesną stronę.",
+    "button": "Album",
+    "title": "Album rodzinny w PDF",
+    "intro": "Album, w którym każda osoba ma swoją rozkładówkę: główne zdjęcie na lewej stronie, historia życia na prawej. Każda rozkładówka nawiązuje stylem do lat, w których ta osoba żyła, a spod stron delikatnie prześwituje dawny widok miasta, w którym się urodziła i mieszkała.",
     "edition": "Wydanie",
     "view": "Do czytania na ekranie",
     "viewHint": "Lżejszy plik (zdjęcia ok. 150 dpi); otwiera się jako rozkładówki.",
@@ -1300,10 +1300,10 @@
     "byName": "Według nazwiska",
     "everyone": "Uwzględnij osoby bez zdjęcia i bez historii życia",
     "hideLiving": "Pomiń osoby żyjące",
-    "working": "Tworzymy księgę… Dla dużego drzewa może to potrwać minutę.",
+    "working": "Tworzymy album… Dla dużego drzewa może to potrwać minutę.",
     "download": "Utwórz PDF",
-    "empty": "Na razie nie ma kogo umieścić w księdze: dodaj komuś zdjęcie lub historię życia albo uwzględnij wszystkich.",
-    "tooLarge": "Za dużo zdjęć na jedną księgę ({{photos}}, w tym wydaniu najwyżej {{max}}). Wybierz wydanie ekranowe albo pomiń osoby żyjące."
+    "empty": "Na razie nie ma kogo umieścić w albumie: dodaj komuś zdjęcie lub historię życia albo uwzględnij wszystkich.",
+    "tooLarge": "Za dużo zdjęć na jeden album ({{photos}}, w tym wydaniu najwyżej {{max}}). Wybierz wydanie ekranowe albo pomiń osoby żyjące."
   },
   "shareLinks": {
     "title": "Każdy z linkiem może przeglądać",
