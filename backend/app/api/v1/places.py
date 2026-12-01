@@ -53,7 +53,7 @@ async def lookup_places(
     q: Annotated[str, Query(max_length=200)],
     limit: Annotated[int, Query(ge=1, le=10)] = 6,
 ) -> list[PlaceSuggestion]:
-    """Real-world places matching `q` from OpenStreetMap (D119), to create a place from;
+    """Real-world places matching `q` from OpenStreetMap (D120), to create a place from;
     empty when the lookup is turned off (`GEOCODER_URL=`)."""
     return await geocoding.lookup(access.user.id, q, limit)
 

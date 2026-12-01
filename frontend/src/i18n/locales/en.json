@@ -1225,6 +1225,25 @@
     "hideLiving": "Leave out the details of living people (they appear as “Living” with their surname only)",
     "download": "Download .ged"
   },
+  "familyBook": {
+    "button": "Album",
+    "title": "Family album as PDF",
+    "intro": "An album with a spread for every person: the main photo on the left page, their life story on the right. Each spread is styled after the years the person lived, and behind the pages a vintage view of the city where they were born and lived shows through, almost transparent.",
+    "edition": "Edition",
+    "view": "For reading on screen",
+    "viewHint": "Lighter file (photos at about 150 dpi); opens as two-page spreads.",
+    "print": "For printing",
+    "printHint": "Original photos at 300 dpi and a wider inner margin for binding. A larger file that takes longer to make.",
+    "order": "Order",
+    "byBirth": "By date of birth (oldest first)",
+    "byName": "By surname",
+    "everyone": "Include people with no photo and no life story",
+    "hideLiving": "Leave out living people",
+    "working": "Making the album… This can take a minute for a big tree.",
+    "download": "Make PDF",
+    "empty": "Nobody to put in the album yet: add a photo or a life story to someone, or include everyone.",
+    "tooLarge": "Too many photos for one album ({{photos}}, at most {{max}} in this edition). Try the screen edition or leave out living people."
+  },
   "shareLinks": {
     "title": "Anyone with the link can view",
     "hint": "For relatives without an account: the link opens this tree read-only. Choose an expiry and revoke it when it is no longer needed.",

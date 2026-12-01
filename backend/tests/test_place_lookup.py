@@ -1,4 +1,4 @@
-"""Place lookup: real-world place suggestions from Photon / OpenStreetMap (D119)."""
+"""Place lookup: real-world place suggestions from Photon / OpenStreetMap (D120)."""
 
 from __future__ import annotations
 

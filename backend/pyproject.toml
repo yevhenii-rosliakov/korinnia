@@ -26,6 +26,7 @@ dependencies = [
     "python-multipart>=0.0.32",
     "cryptography>=46",
     "httpx>=0.28",
+    "fpdf2>=2.8",
 ]
 
 [dependency-groups]

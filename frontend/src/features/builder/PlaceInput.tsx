@@ -15,7 +15,7 @@ const same = (a: string | null | undefined, b: string | null | undefined) =>
 
 /**
  * Place autocomplete: the tree's places (current + historical names, any script), then
- * real-world places from OpenStreetMap (D119), saved to the tree when picked, then
+ * real-world places from OpenStreetMap (D120), saved to the tree when picked, then
  * "create new place".
  */
 export function PlaceInput({

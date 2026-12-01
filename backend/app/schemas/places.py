@@ -57,7 +57,7 @@ class PlaceOut(PlaceSummary):
 
 
 class PlaceSuggestion(BaseModel):
-    """A real-world place found by the place lookup (D119), not yet saved in the tree."""
+    """A real-world place found by the place lookup (D120), not yet saved in the tree."""
 
     name: str
     region: str | None = None

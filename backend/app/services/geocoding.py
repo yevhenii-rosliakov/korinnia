@@ -1,4 +1,4 @@
-"""Real-world place suggestions while typing a place name (D119).
+"""Real-world place suggestions while typing a place name (D120).
 
 The backend asks a Photon server (OpenStreetMap data, made for search-as-you-type) so that the
 browser never talks to an outside service and the page's CSP stays `'self'`. Answers are

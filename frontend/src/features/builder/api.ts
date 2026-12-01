@@ -210,7 +210,7 @@ export function usePlaceSearch(treeId: string, q: string) {
   });
 }
 
-/** A real-world place from OpenStreetMap (D119), not yet saved in the tree. */
+/** A real-world place from OpenStreetMap (D120), not yet saved in the tree. */
 export interface PlaceSuggestion {
   name: string;
   region: string | null;
