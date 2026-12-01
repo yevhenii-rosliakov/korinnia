@@ -3,11 +3,11 @@
 image:
   registry: ghcr.io
   backend:
-    repository: ei-roslyakov/korinnia/backend
+    repository: yevhenii-rosliakov/korinnia/backend
     # Defaults to the chart's appVersion.
     tag: ""
   nginx:
-    repository: ei-roslyakov/korinnia/nginx
+    repository: yevhenii-rosliakov/korinnia/nginx
     tag: ""
   pullPolicy: IfNotPresent
 

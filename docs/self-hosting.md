@@ -18,17 +18,17 @@ sends HSTS.
 
 ## Kubernetes
 
-Each [release](https://github.com/ei-roslyakov/korinnia/releases) publishes public images and a
+Each [release](https://github.com/yevhenii-rosliakov/korinnia/releases) publishes public images and a
 Helm chart to GitHub Container Registry:
 
-- `ghcr.io/ei-roslyakov/korinnia/backend:X.Y.Z` (API and worker)
-- `ghcr.io/ei-roslyakov/korinnia/nginx:X.Y.Z` (frontend and media)
-- `oci://ghcr.io/ei-roslyakov/charts/korinnia --version X.Y.Z`
+- `ghcr.io/yevhenii-rosliakov/korinnia/backend:X.Y.Z` (API and worker)
+- `ghcr.io/yevhenii-rosliakov/korinnia/nginx:X.Y.Z` (frontend and media)
+- `oci://ghcr.io/yevhenii-rosliakov/charts/korinnia --version X.Y.Z`
 
 Images are also tagged `X.Y` and `latest`.
 
 ```bash
-helm install korinnia oci://ghcr.io/ei-roslyakov/charts/korinnia --version X.Y.Z -f my-values.yaml
+helm install korinnia oci://ghcr.io/yevhenii-rosliakov/charts/korinnia --version X.Y.Z -f my-values.yaml
 ```
 
 The chart uses the images of its own version by default. Every setting is documented in

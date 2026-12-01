@@ -20,7 +20,7 @@ const FIRST_YEAR = 2026;
 const THIS_YEAR = new Date().getFullYear();
 const COPYRIGHT_YEARS = THIS_YEAR > FIRST_YEAR ? `${FIRST_YEAR}–${THIS_YEAR}` : `${FIRST_YEAR}`;
 // AGPL-3.0 §13: users of the running app are offered its source.
-const SOURCE_URL = "https://github.com/ei-roslyakov/korinnia";
+const SOURCE_URL = "https://github.com/yevhenii-rosliakov/korinnia";
 
 export function Layout() {
   const { t, i18n } = useTranslation();

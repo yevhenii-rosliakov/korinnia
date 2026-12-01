@@ -42,7 +42,7 @@ The full list is in [docs/features.md](docs/features.md).
 You need Docker with Docker Compose v2 and `make`.
 
 ```bash
-git clone https://github.com/ei-roslyakov/korinnia.git && cd korinnia
+git clone https://github.com/yevhenii-rosliakov/korinnia.git && cd korinnia
 make up
 ```
 
