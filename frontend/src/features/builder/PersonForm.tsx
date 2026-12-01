@@ -16,6 +16,8 @@ import { MarkdownEditor } from "./MarkdownEditor";
 import { NamesEditor } from "./NamesEditor";
 import { PartialDateInput } from "./PartialDateInput";
 import { PlaceInput } from "./PlaceInput";
+import { SuggestInput } from "./SuggestInput";
+import { usePersonSuggestions } from "./suggestions";
 
 interface FormState {
   gender: Gender;
@@ -81,6 +83,7 @@ export function PersonForm({
   onSaved: (saved: PersonDetail) => void;
 }) {
   const { t } = useTranslation();
+  const suggestions = usePersonSuggestions();
   const update = useUpdatePerson(treeId, person.id);
   const [form, setForm] = useState<FormState>(() => initial(person));
   const [dirty, setDirty] = useState(false);
@@ -251,7 +254,12 @@ export function PersonForm({
                   onChange={(e) => set({ [k]: e.target.value })}
                 />
               ) : (
-                <Input id={id} value={form[k]} onChange={(e) => set({ [k]: e.target.value })} />
+                <SuggestInput
+                  id={id}
+                  options={suggestions[k] ?? []}
+                  value={form[k]}
+                  onChange={(e) => set({ [k]: e.target.value })}
+                />
               )
             }
           </Field>

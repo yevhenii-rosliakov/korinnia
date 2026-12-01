@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Alert, Button, Dialog, ErrorAlert, Field, Input, TextArea } from "@/components/ui";
+import { Alert, Button, Dialog, ErrorAlert, Field, TextArea } from "@/components/ui";
+import { SuggestInput } from "@/features/builder/SuggestInput";
+import { usePersonSuggestions } from "@/features/builder/suggestions";
 import type { PersonDetail } from "@/lib/genealogy";
 
 import { useCreateSuggestion } from "./api";
@@ -28,6 +30,7 @@ export function SuggestEditDialog({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const suggestions = usePersonSuggestions();
   const create = useCreateSuggestion(treeId);
   const initial = Object.fromEntries(FIELDS.map((f) => [f, person[f] ?? ""])) as Record<
     FieldName,
@@ -71,8 +74,9 @@ export function SuggestEditDialog({
                     onChange={(e) => setValues({ ...values, [f]: e.target.value })}
                   />
                 ) : (
-                  <Input
+                  <SuggestInput
                     id={id}
+                    options={suggestions[f] ?? []}
                     value={values[f]}
                     onChange={(e) => setValues({ ...values, [f]: e.target.value })}
                   />

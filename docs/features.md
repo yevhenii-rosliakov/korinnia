@@ -45,7 +45,7 @@ Everything below works today. Planned work is listed in the [roadmap](../README.
 ## Builder mode (editors and admins)
 
 - "+" buttons on every card: add a parent, child (with the other parent), partner or sibling — created and linked atomically
-- Full person editor: all names, gender, living, research status, birth / death with partial dates and places, occupation, education, religion, nationality
+- Full person editor: all names, gender, living, research status, birth / death with partial dates and places, occupation, education, religion and nationality (drop-downs of common religions and of all countries in the UI language, or any custom value)
 - Markdown editor with live preview for biographies and notes; drafts autosaved in the browser
 - Life events editor with participants, roles, burial details and a GPS pin
 - Place autocomplete (current and historical names, any script) and "create place" with a map pin; real-world places from OpenStreetMap are suggested too (Київ → Київ, Україна) and saved with region, country and map pin when picked

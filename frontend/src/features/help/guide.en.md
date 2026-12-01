@@ -92,8 +92,9 @@ Editors and administrators switch the tree from **View** to **Builder**.
 - **Edit** (on the card's panel or person page) opens the editor with tabs:
   - **Details** — names (as many as needed, each with its script and type: birth, married,
     nickname…; one is the main name), gender, living or deceased, birth and death with place,
-    occupation, education, religion, nationality, biography (Markdown, with a preview; drafts are
-    kept in your browser until saved), notes for descendants, research status;
+    occupation, education, religion and nationality (pick a common religion or any country from
+    the list, or type your own), biography (Markdown, with a preview; drafts are kept in your
+    browser until saved), notes for descendants, research status;
   - **Events** — education, military service, emigration, residence, awards and more, each with
     a date, place, description and the people who took part; burials with cemetery, plot and a
     map pin;
