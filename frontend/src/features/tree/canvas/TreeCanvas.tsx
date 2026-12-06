@@ -11,7 +11,7 @@ import {
   useReactFlow,
   type Edge,
   type Node,
-  type NodeChange,
+  type NodeChangeset,
 } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -471,10 +471,10 @@ function CanvasInner({
     dragGroup.current = { id: node.id, start };
   };
 
-  const onNodesChange = (changes: NodeChange[]) => {
+  const onNodesChange = (changes: NodeChangeset) => {
     const group = dragGroup.current;
-    for (const c of changes) {
-      if (c.type !== "position" || !c.position || !c.dragging) continue;
+    for (const c of changes.getByType("position")) {
+      if (!c.position || !c.dragging) continue;
       if (!group || c.id !== group.id) {
         setDragging((d) => ({ ...d, [c.id]: c.position! }));
         continue;
@@ -667,7 +667,7 @@ function CanvasInner({
         ref={rootRef}
         // Sky above, meadow towards the ground (per theme).
         style={{ background: "var(--k-canvas)" }}
-        colorMode={isDarkTheme(theme) ? "dark" : "light"}
+        forceColorMode={isDarkTheme(theme) ? "dark" : "light"}
         nodes={nodes}
         edges={edges}
         edgeTypes={edgeTypes}

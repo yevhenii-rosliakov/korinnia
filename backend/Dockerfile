@@ -13,7 +13,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /usr/local/bin/uv
 # Media processing tools: ffmpeg (audio/video previews), poppler (PDF thumbnails);
 # DejaVu fonts (with italics, -extra) for the PDF family book.
-RUN apt-get update \
+# APT_REFRESH (CI passes today's date) re-runs this layer once a day: otherwise the build cache
+# keeps the old packages and Debian security fixes (e.g. ffmpeg) never reach the image.
+ARG APT_REFRESH=none
+RUN echo "apt refresh: $APT_REFRESH" \
+ && apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg poppler-utils fonts-dejavu-core fonts-dejavu-extra \
  && rm -rf /var/lib/apt/lists/*
 # uv installs everything (the base image's Python must match requires-python: no downloads);

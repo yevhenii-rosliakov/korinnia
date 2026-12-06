@@ -234,6 +234,15 @@ Still to do:
 
 ## Open issues and things to keep in mind
 
+- `backend/Dockerfile` takes an `APT_REFRESH` build arg (CI and Publish pass today's date) so the
+  apt layer is rebuilt daily. Without it the GHA build cache kept ffmpeg 7.1.5 and the Trivy scan
+  failed every PR on CVE-2026-135736 (2026-12-06; fixed in 7:7.1.6-0+deb13u1).
+- `@xyflow/react` 13 (replaces Renovate PR #58): `useStore` → `useViewportStore`, `onNodesChange`
+  receives a `NodeChangeset`, and `colorMode` → `forceColorMode`. Type check and unit tests pass;
+  the canvas (drag a branch, zoom-out name-only cards, dark theme) still needs a manual check and
+  `make test-e2e`, which weren't run (Docker was down).
+- The nginx image's `apk upgrade` layer has the same stale-cache risk as the backend's apt layer
+  (no `APT_REFRESH`-style bust yet); it isn't failing now.
 - `deploy/nginx/Dockerfile` upgrades `brotli-libs` on top of `nginx:1.31.8-alpine`
   (CVE-2026-111497, CRITICAL, failed the CI image scan on 2026-10-29; no nginx image shipped
   the fixed 1.2.1-r0 yet). Remove the `apk upgrade` line once a newer nginx:*-alpine tag has it.
