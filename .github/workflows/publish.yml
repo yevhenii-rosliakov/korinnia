@@ -64,14 +64,19 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build date (daily refresh of OS packages)
+        id: today
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
           target: prod
           push: true
-          # Shown in the app (footer, /api/v1/meta).
-          build-args: APP_VERSION=${{ needs.version.outputs.version }}
+          # APP_VERSION is shown in the app (footer, /api/v1/meta); APT_REFRESH: see backend/Dockerfile.
+          build-args: |
+            APP_VERSION=${{ needs.version.outputs.version }}
+            APT_REFRESH=${{ steps.today.outputs.date }}
           tags: |
             ${{ env.IMAGE_PREFIX }}/${{ matrix.image }}:${{ needs.version.outputs.version }}
             ${{ env.IMAGE_PREFIX }}/${{ matrix.image }}:${{ needs.version.outputs.minor }}
