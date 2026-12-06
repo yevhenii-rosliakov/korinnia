@@ -1,4 +1,11 @@
-import { Handle, Position, useStore, type Node, type NodeProps } from "@xyflow/react";
+import {
+  Handle,
+  Position,
+  useViewportStore,
+  type Node,
+  type NodeProps,
+  type ViewportStore,
+} from "@xyflow/react";
 import { memo, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -31,12 +38,12 @@ const ACCENT: Record<string, string> = {
 };
 
 /** Name only when zoomed far out (re-renders only on a change). */
-const farSelector = (s: { transform: [number, number, number] }) => s.transform[2] < NAME_ONLY_ZOOM;
+const farSelector = (s: ViewportStore) => s.transform[2] < NAME_ONLY_ZOOM;
 
 export const PersonNode = memo(function PersonNode({ data, selected }: NodeProps<PersonFlowNode>) {
   const { t } = useTranslation();
   const { person, highlighted, hiddenUp, hiddenDown, onAdd } = data;
-  const zoomedOut = useStore(farSelector);
+  const zoomedOut = useViewportStore(farSelector);
   // Exports draw every card in full.
   const fullDetail = useContext(FullDetail);
   const far = zoomedOut && !fullDetail;
