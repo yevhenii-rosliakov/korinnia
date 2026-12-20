@@ -16,7 +16,7 @@ RUN npm run build \
       -exec gzip -k -9 {} \;
 
 # --- base: nginx + config (used directly in dev, where Vite serves the frontend)
-FROM nginx:1.31.8-alpine AS base
+FROM nginx:1.31.11-alpine AS base
 # brotli-libs 1.2.1-r0 fixes CVE-2026-111497 (CRITICAL); the base image still has 1.2.0-r1.
 # Drop the upgrade once a newer nginx:*-alpine tag ships the fixed package.
 RUN apk upgrade --no-cache brotli-libs \
