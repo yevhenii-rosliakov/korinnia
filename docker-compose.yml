@@ -32,7 +32,7 @@ x-backend-env: &backend-env
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-korinnia}
@@ -40,7 +40,9 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-korinnia}
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8 --data-checksums"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # postgres:18+ keeps its data in a per-version subdirectory (19/docker) of this mount.
+      # Coming from PostgreSQL 16: docs/backup-restore.md, "Upgrading PostgreSQL".
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s

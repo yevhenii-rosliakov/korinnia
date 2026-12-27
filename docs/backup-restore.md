@@ -46,6 +46,30 @@ The script:
 
 **Tested:** a backup → delete data → restore round-trip (database rows with Cyrillic text, media files and the job-queue schema) was verified in phase 1.
 
+## Upgrading PostgreSQL (16 → 19, Docker Compose)
+
+`docker-compose.yml` runs PostgreSQL 19 (D121). A database created by an older version of the
+compose file is in PostgreSQL 16 format, which 19 can't read: the `postgres` container refuses to
+start ("there appears to be PostgreSQL data in…") and leaves the old data untouched. Move the data
+with a backup and a restore:
+
+1. **Before updating the repository**, with the old version still running: `make backup`. (Already
+   updated? Check out the previous version, `docker compose up -d postgres`, then `make backup`.)
+2. Stop the stack: `make down`. Update the repository.
+3. Keep a copy of the old database volume until you have checked the result, then remove the original:
+   ```bash
+   docker volume create korinnia_pgdata16
+   docker run --rm -v korinnia_pgdata:/from:ro -v korinnia_pgdata16:/to alpine:3 cp -a /from/. /to/
+   docker volume rm korinnia_pgdata
+   ```
+4. `make restore dir=backups/<timestamp>`, then `make up` (or `make up-prod`).
+5. Once everything is there: `docker volume rm korinnia_pgdata16`.
+
+The Helm chart is not affected: its database is external and upgraded separately.
+
+**Tested:** the demo family, backed up on 16 and restored on 19, kept the same row count in every table
+(2026-12-27).
+
 ## Planned (phase 9)
 
 - Scheduled backups run by the worker, with a retention policy (e.g. 7 daily, 4 weekly, 12 monthly).

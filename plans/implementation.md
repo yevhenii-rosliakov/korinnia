@@ -5,7 +5,7 @@ What exists today and how it is built. The reasoning for each choice is in
 
 ## Stack
 
-- **Backend**: Python 3.15, FastAPI, SQLAlchemy 2 (async, psycopg 3), Alembic, PostgreSQL 16,
+- **Backend**: Python 3.15, FastAPI, SQLAlchemy 2 (async, psycopg 3), Alembic, PostgreSQL 19,
   procrastinate (job queue in PostgreSQL), argon2id, JWT in httpOnly cookies, structured JSON logs.
 - **Frontend**: React + TypeScript + Vite, TanStack Query, React Flow (canvas), ELK (layout, in a Web
   Worker), Tailwind v4 (themes as CSS variables), react-i18next (en / uk / pl), Leaflet +
