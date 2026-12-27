@@ -55,7 +55,7 @@ the demo family.
 
 ## Tech stack
 
-FastAPI · PostgreSQL 16 (data *and* job queue) · SQLAlchemy 2 · React 19 · TypeScript · Vite ·
+FastAPI · PostgreSQL 19 (data *and* job queue) · SQLAlchemy 2 · React 19 · TypeScript · Vite ·
 Tailwind CSS · React Flow + ELK · Leaflet / OpenStreetMap · nginx · Docker Compose / Helm.
 See [docs/architecture.md](docs/architecture.md).
 

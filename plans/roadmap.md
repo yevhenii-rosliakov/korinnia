@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-12-01 (family album as PDF with city views D119, place lookup from OpenStreetMap D120; earlier: privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
+_Last updated: 2026-12-27 (Node 26 and PostgreSQL 19 D121; earlier: family album as PDF with city views D119, place lookup from OpenStreetMap D120, privacy of living people D114, calendar feed D115, place pages D116, recipes D117, chart views D118; next: "You are in a family tree")_
 
 Korinnia (Коріння) is a self-hosted family archive and interactive family tree. It is delivered in
 11 phases; after each phase the work stops for review before the next one starts.
@@ -234,6 +234,13 @@ Still to do:
 
 ## Open issues and things to keep in mind
 
+- **PostgreSQL 19 (D121):** existing Compose databases (the dev one too) must be moved once with a
+  backup and restore, see `docs/backup-restore.md`. Production's database is external and was not
+  changed; CI no longer tests 16, so check its version and plan its upgrade in the infrastructure repo.
+- Tree and chart export has no E2E test, so CI can't vouch for `html-to-image` updates. 2.3.3 was
+  compared with 1.11.13 by hand (Chromium and WebKit, demo tree and 2,000 people); v2 was days old
+  then and released many times a day, so repeat the comparison on updates.
+
 - `backend/Dockerfile` takes an `APT_REFRESH` build arg (CI and Publish pass today's date) so the
   apt layer is rebuilt daily. Without it the GHA build cache kept ffmpeg 7.1.5 and the Trivy scan
   failed every PR on CVE-2026-135736 (2026-12-06; fixed in 7:7.1.6-0+deb13u1).
@@ -254,7 +261,8 @@ Still to do:
   before the description PATCH had finished. Fixed by polling (place-pages branch).
 - `e2e/media.spec.ts` "upload a photo… becomes the portrait" failed once on mobile in a full run
   (2026-10-29): the face region drawn by a mouse drag did not appear; passed on its own and in
-  the next full run. Not investigated.
+  the next full run. Not investigated. Seen once on desktop Chromium too (2026-12-27);
+  the next full run and 16 repeats passed.
 - **Vite dev cache breaks after running tests locally.** `make lint` / `make test` run `npm ci` in a
   container that shares `node_modules` with the dev server, which wipes Vite's pre-bundled deps; the
   tree canvas then shows empty (504 "Outdated Optimize Dep" for `elkjs`). Workaround:

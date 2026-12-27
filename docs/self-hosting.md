@@ -32,9 +32,9 @@ helm install korinnia oci://ghcr.io/yevhenii-rosliakov/charts/korinnia --version
 ```
 
 The chart uses the images of its own version by default. Every setting is documented in
-[`values.yaml`](../deploy/helm/korinnia/values.yaml). It expects an external PostgreSQL 16 (e.g. a
-CloudNativePG cluster) and a ReadWriteMany volume for media. To build the images yourself, use
-`backend/Dockerfile` and `deploy/nginx/Dockerfile` with target `prod`.
+[`values.yaml`](../deploy/helm/korinnia/values.yaml). It expects an external PostgreSQL 16 or
+newer (CI tests 19), e.g. a CloudNativePG cluster, and a ReadWriteMany volume for media. To build the
+images yourself, use `backend/Dockerfile` and `deploy/nginx/Dockerfile` with target `prod`.
 
 The chart can also create NetworkPolicies (`networkPolicies` in `values.yaml`); it ships none, so
 you define them for your cluster. The app only needs: ingress controller -> nginx :80, nginx ->

@@ -9,7 +9,7 @@
                  │                         ├─ /api/*       → backend (FastAPI :8000)                │
                  │                         └─ /_media/*    → internal: files after backend auth     │
                  │                                                                                  │
-                 │   backend (FastAPI) ──┬──▶ PostgreSQL 16 (data + job queue)  ◀── worker          │
+                 │   backend (FastAPI) ──┬──▶ PostgreSQL 19 (data + job queue)  ◀── worker          │
                  │                       └──▶ media volume /data/media           ◀── worker         │
                  └──────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -34,7 +34,7 @@ in [data-schema.md](data-schema.md).
 |---|---|
 | Backend | Python 3.15, FastAPI, Pydantic 2 + pydantic-settings, Uvicorn, uv |
 | Auth & security | argon2id (argon2-cffi), JWT (PyJWT) in httpOnly cookies, CSRF double-submit cookie, TOTP 2FA (pyotp, segno QR codes, secrets encrypted with `cryptography`) |
-| Database | PostgreSQL 16, SQLAlchemy 2 (async, psycopg 3), Alembic migrations |
+| Database | PostgreSQL 19, SQLAlchemy 2 (async, psycopg 3), Alembic migrations |
 | File storage | Local filesystem behind a `Storage` abstraction (Docker volume / Kubernetes PVC) |
 | Background jobs | procrastinate — PostgreSQL-backed job queue |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, react-i18next (en / uk / pl) |

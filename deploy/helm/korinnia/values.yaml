@@ -35,7 +35,7 @@ config:
   # Extra plain environment variables for backend and worker.
   extraEnv: {}
 
-# --- Database (external PostgreSQL 16, e.g. a CloudNativePG cluster) ----------------------
+# --- Database (external PostgreSQL 16+, e.g. a CloudNativePG cluster) ---------------------
 database:
   host: postgres
   port: 5432

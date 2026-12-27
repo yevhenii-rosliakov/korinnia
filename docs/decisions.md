@@ -355,7 +355,7 @@ On the cluster the media volume is an NFS PVC from csi-driver-nfs with `mountPer
 
 ### D88. Tree export to PNG / PDF happens in the browser
 
-The tree view is exported where it is drawn: `html-to-image` (MIT, pinned to 1.11.11, the version React Flow's own export example uses) renders the canvas DOM into an image, so the picture matches the screen exactly (theme, tree style, portraits, the user's dragged layout) and the server needs no headless browser. During an export the canvas renders every card (viewport culling off), clears hover / selection highlights and leaves out the "+" buttons; the theme's sky-to-meadow gradient is painted underneath and the tree's name, people count and date go on top. Small trees come out at 3× resolution; big ones are scaled down to stay within browser canvas limits (14,000 px per side, 100 M pixels). The PDF is written by a few lines of our own (`lib/pdf.ts`): the JPEG goes in unchanged on one A4 / A3 / A2 page chosen by size, in the image's orientation, which avoids a large PDF library. Text in the PDF is part of the image (not selectable); a vector or multi-page "family book" PDF stays in phase 11.
+The tree view is exported where it is drawn: `html-to-image` (MIT, pinned to an exact version) renders the canvas DOM into an image, so the picture matches the screen exactly (theme, tree style, portraits, the user's dragged layout) and the server needs no headless browser. During an export the canvas renders every card (viewport culling off), clears hover / selection highlights and leaves out the "+" buttons; the theme's sky-to-meadow gradient is painted underneath and the tree's name, people count and date go on top. Small trees come out at 3× resolution; big ones are scaled down to stay within browser canvas limits (14,000 px per side, 100 M pixels). The PDF is written by a few lines of our own (`lib/pdf.ts`): the JPEG goes in unchanged on one A4 / A3 / A2 page chosen by size, in the image's orientation, which avoids a large PDF library. Text in the PDF is part of the image (not selectable); a vector or multi-page "family book" PDF stays in phase 11.
 
 ## Phase 9: GEDCOM import and integrity checks
 
@@ -555,3 +555,14 @@ off. If the service is down the field still works with the tree's places and "cr
 **Consequences:** the backend makes its first outbound connection (documented for
 NetworkPolicies); httpx moved from dev to runtime dependencies. Historical names still come from
 the family, not the map.
+
+### D121. PostgreSQL 19 in Compose and CI; upgrading by backup and restore
+
+Compose and CI ran PostgreSQL 16. **Decision:** both move to 19. The official images from 18 on keep
+data in a per-version directory, so the volume is mounted at `/var/lib/postgresql` instead of
+`…/data` (with the old mount the container refuses to start). Existing Compose databases are moved
+with `make backup` / `make restore` (`docs/backup-restore.md`): both scripts exist and are tested,
+while `pg_upgrade` needs the binaries of both versions in one container. The volume keeps its name on
+purpose: an old one stops the start with a clear error, where a new name would silently show an empty
+archive. **Consequences:** the chart's external database may still be 16, but CI no longer tests that
+version, so avoid SQL that needs a newer one until production has moved.
