@@ -13,6 +13,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-27",
+    items: {
+      en: ["Saving the tree as an image in Safari now includes everyone's portraits."],
+      uk: ["Збереження дерева як зображення в Safari тепер містить портрети всіх людей."],
+      pl: ["Zapisywanie drzewa jako obrazu w Safari obejmuje teraz portrety wszystkich osób."],
+    },
+  },
+  {
     id: "2026-12-01.3",
     items: {
       en: [
